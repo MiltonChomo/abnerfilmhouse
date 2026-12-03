@@ -297,7 +297,7 @@
         </div>
         <article class="video-feature">
           <div class="video-frame">
-            <video id="featured-video" controls playsinline preload="none" aria-label="Video preview: De Niña A Mujer" poster="https://meta-global.content.vidflow.co/c/ncipys87/De_Nina.jpg">
+            <video id="featured-video" controls autoplay muted playsinline preload="none" aria-label="Video preview: De Niña A Mujer" poster="assets/images/abigahil-quince.webp">
               <source src="https://dcdn-global.content.vidflow.co/5019c023/studio/43be12a3/videos/fadcbd46-2ae2c5cd/u/Abigahil_Estrada.ism/v.m3u8" type="application/vnd.apple.mpegurl" />
               Your browser does not support this video.
             </video>
@@ -485,13 +485,42 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     const featuredVideo = document.getElementById("featured-video");
     const featuredVideoSource = "https://dcdn-global.content.vidflow.co/5019c023/studio/43be12a3/videos/fadcbd46-2ae2c5cd/u/Abigahil_Estrada.ism/v.m3u8";
-    if (window.Hls && Hls.isSupported()) {
-      const hlsPlayer = new Hls({ autoStartLoad: false });
-      hlsPlayer.loadSource(featuredVideoSource);
-      hlsPlayer.attachMedia(featuredVideo);
-      featuredVideo.addEventListener("play", function () { hlsPlayer.startLoad(); }, { once: true });
-    } else if (featuredVideo.canPlayType("application/vnd.apple.mpegurl")) {
-      featuredVideo.src = featuredVideoSource;
+    const previewStart = 105;
+    const previewEnd = 120;
+    featuredVideo.addEventListener("timeupdate", function () {
+      if (featuredVideo.currentTime >= previewEnd) featuredVideo.currentTime = previewStart;
+    });
+    let previewInitialized = false;
+    function startFeaturedPreview() {
+      if (previewInitialized) return;
+      previewInitialized = true;
+      if (window.Hls && Hls.isSupported()) {
+        const hlsPlayer = new Hls({ autoStartLoad: false });
+        hlsPlayer.loadSource(featuredVideoSource);
+        hlsPlayer.attachMedia(featuredVideo);
+        hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function () {
+          hlsPlayer.startLoad(previewStart);
+          featuredVideo.currentTime = previewStart;
+          featuredVideo.play().catch(function () {});
+        });
+      } else if (featuredVideo.canPlayType("application/vnd.apple.mpegurl")) {
+        featuredVideo.src = featuredVideoSource;
+        featuredVideo.addEventListener("loadedmetadata", function () {
+          featuredVideo.currentTime = previewStart;
+          featuredVideo.play().catch(function () {});
+        }, { once: true });
+      }
+    }
+    if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+          startFeaturedPreview();
+          videoObserver.disconnect();
+        }
+      }, { rootMargin: "160px" });
+      videoObserver.observe(featuredVideo);
+    } else {
+      startFeaturedPreview();
     }
     document.getElementById("quote-form").addEventListener("submit", function (event) {
       event.preventDefault();
