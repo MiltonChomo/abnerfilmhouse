@@ -176,16 +176,20 @@
     .approach-points { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px 18px; margin: 22px 0 0; padding: 0; list-style: none; }
     .approach-points li { display: flex; align-items: center; gap: 10px; color: #e4e9f1; font-size: .88rem; }
     .approach-points li::before { content: "✓"; color: #8eb7ff; font-weight: 700; }
-    .packages-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 17px; align-items: stretch; }
-    .package-card { display: flex; flex-direction: column; min-height: 100%; padding: clamp(24px,3vw,32px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    .package-card.featured { border-color: rgba(87,148,255,.72); background: linear-gradient(155deg, rgba(76,141,255,.16), var(--surface) 48%); }
-    .package-card h3 { margin-bottom: 10px; font-size: 1.42rem; letter-spacing: -.035em; }
-    .package-description { min-height: 66px; margin-bottom: 17px; color: var(--muted); font-size: .88rem; }
-    .package-card ul { display: grid; gap: 10px; margin: 0 0 26px; padding: 0; list-style: none; color: #c4ccd8; font-size: .86rem; }
-    .package-card li { display: flex; gap: 10px; align-items: flex-start; }
-    .package-card li::before { content: "•"; color: var(--blue-light); font-weight: 700; }
-    .package-bottom { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); }
-    .package-bottom .button { min-height: 43px; padding-inline: 16px; font-size: .82rem; }
+    .youtube-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 48px; }
+    .youtube-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .youtube-frame { aspect-ratio: 16 / 9; background: #000; }
+    .youtube-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .youtube-copy { padding: 18px 20px 21px; }
+    .youtube-copy h3 { margin: 0 0 7px; font-size: 1rem; letter-spacing: -.025em; }
+    .youtube-copy p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .photo-collection-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .photo-collection { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .photo-collection-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 19px 22px; }
+    .photo-collection-heading h3 { margin: 0 0 3px; font-size: 1.08rem; letter-spacing: -.025em; }
+    .photo-collection-heading p { margin: 0; color: var(--muted); font-size: .8rem; }
+    .photo-collection-heading a { flex: 0 0 auto; color: #c9dcff; font-size: .8rem; font-weight: 650; }
+    .photo-collection-frame { display: block; width: 100%; height: 520px; border: 0; background: #f5f3ee; }
     .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
     .contact-card { padding: clamp(24px,4vw,36px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .contact-card h3 { margin-bottom: 9px; font-size: 1.4rem; }
@@ -210,8 +214,8 @@
       .nav-links { display: none; }
       .header-cta { display: none; }
       .mobile-menu { display: block; }
-      .packages-grid { grid-template-columns: 1fr; }
-      .package-description { min-height: 0; }
+      .youtube-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .photo-collection-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 680px) {
       .container { width: min(var(--max), calc(100% - 36px)); }
@@ -237,6 +241,9 @@
       .service-grid { grid-template-columns: 1fr; }
       .service-card { min-height: auto; }
       .service-number { margin-bottom: 18px; }
+      .youtube-grid { grid-template-columns: 1fr; margin-top: 36px; }
+      .photo-collection-frame { height: 500px; }
+      .photo-collection-heading { align-items: flex-start; padding: 17px 18px; }
       .approach { grid-template-columns: 1fr; padding: 28px 23px; }
       .approach h2 { max-width: 13ch; }
       .approach-points { grid-template-columns: 1fr; }
@@ -259,7 +266,6 @@
         <a href="#videos">Videos</a>
         <a href="#photos">Photos</a>
         <a href="#services">Services</a>
-        <a href="#packages">Packages</a>
       </nav>
       <a class="button header-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
@@ -268,7 +274,6 @@
           <a href="#videos">Videos</a>
           <a href="#photos">Photos</a>
           <a href="#services">Services</a>
-          <a href="#packages">Packages</a>
           <a href="#contact">Contact</a>
         </nav>
       </details>
@@ -278,11 +283,11 @@
   <main>
     <section class="hero" id="top">
       <div class="container hero-content">
-        <p class="eyebrow">Videography &amp; Photography · Weddings · Quinceañeras · Events · Bay Area</p>
+        <p class="eyebrow">Weddings · Quinceañeras · Events · Bay Area</p>
         <h1>Meaningful moments in film and photos</h1>
         <p class="hero-copy">Cinematic films and photography bring you back to the people, the feeling, and every moment worth reliving.</p>
         <div class="hero-actions">
-          <a class="button" href="#packages">Explore packages <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#photos">Explore my work <span aria-hidden="true">↗</span></a>
           <a class="button button-secondary" href="#videos">Watch the video</a>
         </div>
         <p class="hero-note">Serving the Bay Area in English and Spanish. <a href="#photos">Browse photo galleries</a></p>
@@ -299,6 +304,42 @@
             </video>
           </div>
         </article>
+        <div class="section-heading" style="margin-top: 58px;">
+          <div>
+            <p class="eyebrow">More films</p>
+            <h2>Stories in motion</h2>
+          </div>
+          <p class="section-intro">A few short films, playing right here on the site.</p>
+        </div>
+        <div class="youtube-grid" aria-label="Films from the Abner Filmhouse YouTube channel">
+          <article class="youtube-card">
+            <div class="youtube-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/9ulczDEUFwA?rel=0" title="Cinematic School Chasing Scene | Abner Filmhouse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="youtube-copy">
+              <h3>Cinematic School Chasing Scene</h3>
+              <p>Senior’s Final</p>
+            </div>
+          </article>
+          <article class="youtube-card">
+            <div class="youtube-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/ZdtPS41PGQ0?rel=0" title="Climbing High Together | Abner Filmhouse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="youtube-copy">
+              <h3>Climbing High Together</h3>
+              <p>A short film by Abner Filmhouse</p>
+            </div>
+          </article>
+          <article class="youtube-card">
+            <div class="youtube-frame">
+              <iframe src="https://www.youtube-nocookie.com/embed/AVjpZeO_EGk?rel=0" title="Hidden Beauty | Abner Filmhouse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            <div class="youtube-copy">
+              <h3>Hidden Beauty</h3>
+              <p>A short film by Abner Filmhouse</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -311,23 +352,27 @@
           </div>
           <p class="section-intro">A few favorite moments from celebrations with family and friends.</p>
         </div>
-        <div class="showcase" aria-label="Wedding and quinceañera photo galleries">
-          <a class="showcase-frame" href="https://galleries.vidflow.co/fyvav5a3" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/henry-paz-wedding.webp" alt="Henry and Paz together in their wedding attire outdoors" loading="lazy" />
-            <div class="showcase-copy">
-              <p class="eyebrow">Wedding photography</p>
-              <h2>Henry &amp; Paz</h2>
-              <span class="watch-link"><span class="play-icon" aria-hidden="true">↗</span> View photo gallery</span>
+        <div class="photo-collection-grid" aria-label="Photo collections from weddings and quinceañeras">
+          <article class="photo-collection">
+            <div class="photo-collection-heading">
+              <div>
+                <h3>Henry &amp; Paz</h3>
+                <p>Wedding · 19 favorite moments</p>
+              </div>
+              <a href="https://galleries.vidflow.co/fyvav5a3/f7a6a16c" target="_blank" rel="noopener noreferrer">Open gallery ↗</a>
             </div>
-          </a>
-          <a class="showcase-frame" href="https://galleries.vidflow.co/odiicjt7" target="_blank" rel="noopener noreferrer">
-            <img src="assets/images/abigahil-quince.webp" alt="Abigahil celebrating her quinceañera in an emerald gown" loading="lazy" />
-            <div class="showcase-copy">
-              <p class="eyebrow">Quinceañera photography</p>
-              <h2>Abigahil’s XV</h2>
-              <span class="watch-link"><span class="play-icon" aria-hidden="true">↗</span> View photo gallery</span>
+            <iframe class="photo-collection-frame" src="https://galleries.vidflow.co/fyvav5a3/f7a6a16c" title="Wedding photo collection — Henry and Paz" loading="lazy" allowfullscreen></iframe>
+          </article>
+          <article class="photo-collection">
+            <div class="photo-collection-heading">
+              <div>
+                <h3>Abigahil’s XV</h3>
+                <p>Quinceañera · Favorite moments</p>
+              </div>
+              <a href="https://galleries.vidflow.co/odiicjt7/c8e7951d" target="_blank" rel="noopener noreferrer">Open gallery ↗</a>
             </div>
-          </a>
+            <iframe class="photo-collection-frame" src="https://galleries.vidflow.co/odiicjt7/c8e7951d" title="Quinceañera photo collection — Abigahil’s XV" loading="lazy" allowfullscreen></iframe>
+          </article>
         </div>
       </div>
     </section>
@@ -377,52 +422,6 @@
               <li>Coverage shaped around your event</li>
             </ul>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="packages">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Choose your coverage</p>
-            <h2>Packages</h2>
-          </div>
-          <p class="section-intro">Tell me about your date and location and I’ll help you find the right fit. Ask for current pricing and availability.</p>
-        </div>
-        <div class="packages-grid">
-          <article class="package-card">
-            <h3>Essence</h3>
-            <p class="package-description">Coverage for intimate events, with a short highlight film and downloadable files.</p>
-            <ul>
-              <li>2 hours of coverage</li>
-              <li>One-camera setup</li>
-              <li>1–2 minute highlight</li>
-            </ul>
-            <div class="package-bottom"><a class="button button-secondary" href="#contact">Request a quote</a></div>
-          </article>
-          <article class="package-card featured">
-            <h3>Signature</h3>
-            <p class="package-description">More time to capture your celebration, with an expanded edit.</p>
-            <ul>
-              <li>5 hours of coverage</li>
-              <li>Two-camera option</li>
-              <li>3–5 minute highlight</li>
-              <li>Color grade &amp; music mix</li>
-            </ul>
-            <div class="package-bottom"><a class="button" href="#contact">Request a quote</a></div>
-          </article>
-          <article class="package-card">
-            <h3>Cinematic</h3>
-            <p class="package-description">Extended coverage with a cinematic edit and extra deliverables on request.</p>
-            <ul>
-              <li>8 hours of coverage</li>
-              <li>Multi-camera setup</li>
-              <li>5–7 minute director-style edit</li>
-              <li>Extras available on request</li>
-            </ul>
-            <div class="package-bottom"><a class="button button-secondary" href="#contact">Request a quote</a></div>
-          </article>
         </div>
       </div>
     </section>
@@ -501,17 +500,7 @@
         }, { once: true });
       }
     }
-    if ("IntersectionObserver" in window) {
-      const videoObserver = new IntersectionObserver(function (entries) {
-        if (entries.some(function (entry) { return entry.isIntersecting; })) {
-          startFeaturedPreview();
-          videoObserver.disconnect();
-        }
-      }, { rootMargin: "160px" });
-      videoObserver.observe(featuredVideo);
-    } else {
-      startFeaturedPreview();
-    }
+    startFeaturedPreview();
     document.getElementById("quote-form").addEventListener("submit", function (event) {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
