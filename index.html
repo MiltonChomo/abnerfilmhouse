@@ -3,253 +3,519 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
- <meta name="description" content="Cinematic videography for weddings, quinceañeras, music, and special events in the Bay Area. Capturing authentic emotion and unforgettable moments." />
+  <meta name="description" content="Cinematic videography for weddings, quinceañeras, music, and special events in the Bay Area. Capturing authentic emotion and unforgettable moments." />
   <title>Abner Filmhouse | Wedding & Event Videography</title>
-
-  <!-- Tailwind + config (class-based dark) -->
-  <script>window.tailwind = window.tailwind || {}; tailwind.config = { darkMode: 'class' };</script>
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-
   <link rel="canonical" href="https://abnerfilmhouse.com" />
-<!-- Favicons -->
-<link rel="manifest" href="/site.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="shortcut icon" href="/favicon.ico">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-
-<!-- SEO -->
-<meta property="og:title" content="Abner Filmhouse | Cinematic Videography">
-<meta property="og:description" content="Cinematic videography for weddings, quinceañeras, music, and special events in the Bay Area.">
-<meta property="og:image" content="https://abnerfilmhouse.com/assets/images/Hero-3.jpg">
-<meta property="og:url" content="https://abnerfilmhouse.com">
-  <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:title" content="Abner Filmhouse | Cinematic Videography" />
+  <meta property="og:description" content="Cinematic videography for weddings, quinceañeras, music, and special events in the Bay Area." />
+  <meta property="og:image" content="https://abnerfilmhouse.com/assets/images/Hero-2.jpeg" />
+  <meta property="og:url" content="https://abnerfilmhouse.com" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{ --bg: #1b1b1d; --panel: #161617; --muted: #b5b5b5; --accent: #C6A664; --text: #EAEAEA; }
-    body { background: linear-gradient(180deg, #141416 0%, var(--bg) 100%); color: var(--text); font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
-
-    .glass { background: rgba(255,255,255,0.02); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.03); }
-    h1,h2,h3 { font-family: 'Playfair Display', serif; }
-    .fade-in { opacity:0; transform: translateY(8px); transition: all .6s ease; }
-    .fade-in.visible { opacity:1; transform: translateY(0); }
-    a { text-decoration: none; }
+    :root {
+      color-scheme: dark;
+      --bg: #141512;
+      --surface: #1d1e1a;
+      --surface-raised: #23241f;
+      --text: #f4f1e9;
+      --muted: #b5b2a8;
+      --accent: #c5a46b;
+      --accent-light: #e2c897;
+      --line: rgba(244, 241, 233, .12);
+      --max: 1160px;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    figure { margin: 0; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(20, 21, 18, .9);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+    .brand-name { display: grid; line-height: 1.2; }
+    .brand-name strong { font-size: .95rem; letter-spacing: .01em; }
+    .brand-name span { margin-top: 4px; color: var(--muted); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); }
+    .nav-links a:not(.button), .mobile-nav a { color: var(--muted); font-size: .9rem; transition: color .2s ease; }
+    .nav-links a:not(.button):hover, .mobile-nav a:hover { color: var(--text); }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #171610;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .button:hover { background: var(--accent-light); transform: translateY(-1px); }
+    .button-secondary {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--text);
+    }
+    .button-secondary:hover { border-color: var(--accent); background: rgba(197, 164, 107, .08); }
+    .mobile-menu { display: none; position: relative; }
+    .mobile-menu summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: .88rem;
+    }
+    .mobile-menu summary::-webkit-details-marker { display: none; }
+    .mobile-nav {
+      position: absolute;
+      inset-block-start: calc(100% + 12px);
+      inset-inline-end: 0;
+      min-width: 190px;
+      display: grid;
+      gap: 4px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+    }
+    .mobile-nav a { padding: 10px 12px; border-radius: 10px; }
+    .mobile-nav a:hover { background: var(--surface-raised); }
+    .hero { padding: clamp(58px, 9vw, 112px) 0 76px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, .82fr);
+      align-items: center;
+      gap: clamp(42px, 8vw, 100px);
+    }
+    .eyebrow {
+      margin: 0 0 17px;
+      color: var(--accent-light);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; }
+    h1 {
+      max-width: 12ch;
+      margin-bottom: 23px;
+      font-size: clamp(3.2rem, 6vw, 5.15rem);
+      letter-spacing: -.045em;
+      line-height: 1.02;
+    }
+    .hero-copy {
+      max-width: 570px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      line-height: 1.85;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin: 24px 0 0; color: var(--muted); font-size: .88rem; }
+    .hero-note a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+    .hero-photo {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 4 / 4.8;
+      justify-self: end;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .28);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 42%; }
+    .photo-label {
+      position: absolute;
+      inset-inline: 16px;
+      inset-block-end: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 16px;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 14px;
+      background: rgba(20, 21, 18, .78);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: .76rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .photo-label span:last-child { color: var(--accent-light); }
+    .proof-strip { border-block: 1px solid var(--line); }
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .proof-item { display: flex; align-items: center; gap: 14px; padding: 24px 18px; }
+    .proof-item + .proof-item { border-inline-start: 1px solid var(--line); }
+    .proof-item strong { color: var(--text); font-size: 1.08rem; font-weight: 600; white-space: nowrap; }
+    .proof-item span { color: var(--muted); font-size: .84rem; }
+    .section { padding: clamp(74px, 10vw, 112px) 0; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 34px;
+    }
+    .section-heading .eyebrow { margin-bottom: 11px; }
+    h2 { margin-bottom: 0; font-size: clamp(2.2rem, 4vw, 3.2rem); letter-spacing: -.035em; line-height: 1.1; }
+    .section-intro { max-width: 440px; margin-bottom: 4px; color: var(--muted); }
+    .work-feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(270px, .9fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .work-feature:hover { border-color: rgba(197, 164, 107, .55); transform: translateY(-2px); }
+    .work-image { position: relative; min-height: 320px; overflow: hidden; background: #282720; }
+    .work-image img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; object-position: center 38%; transition: transform .45s ease; }
+    .work-feature:hover .work-image img { transform: scale(1.025); }
+    .play-mark {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .6);
+      border-radius: 50%;
+      background: rgba(20, 21, 18, .55);
+      color: #fff;
+      font-size: 1.2rem;
+      transform: translate(-50%, -50%);
+      backdrop-filter: blur(8px);
+    }
+    .work-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5vw, 54px); }
+    .work-copy h3 { max-width: 13ch; margin-bottom: 14px; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.12; }
+    .work-copy p { max-width: 34ch; margin-bottom: 24px; color: var(--muted); }
+    .text-link { color: var(--accent-light); font-size: .9rem; font-weight: 700; }
+    .text-link span { display: inline-block; margin-left: 5px; transition: transform .2s ease; }
+    .text-link:hover span { transform: translateX(4px); }
+    .packages-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .package-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: clamp(24px, 3vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .package-card.featured { border-color: rgba(197, 164, 107, .72); background: linear-gradient(160deg, rgba(197, 164, 107, .1), var(--surface) 42%); }
+    .package-card h3 { margin-bottom: 10px; font-size: 1.6rem; line-height: 1.2; }
+    .package-description { min-height: 78px; margin-bottom: 18px; color: var(--muted); font-size: .9rem; }
+    .package-card ul { display: grid; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: .88rem; }
+    .package-card li { display: flex; gap: 10px; align-items: flex-start; }
+    .package-card li::before { content: "•"; color: var(--accent); font-weight: 700; }
+    .package-bottom { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+    .package-price { font-size: 2rem; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+    .package-bottom .button { min-height: 42px; padding-inline: 16px; font-size: .82rem; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr); gap: 20px; }
+    .contact-card { padding: clamp(24px, 4vw, 36px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .contact-card h3 { margin-bottom: 9px; font-size: 1.6rem; }
+    .contact-card > p { color: var(--muted); }
+    .contact-form { display: grid; gap: 12px; margin-top: 22px; }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #171814;
+      color: var(--text);
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: #8e8b82; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(197, 164, 107, .12); }
+    .contact-form textarea { min-height: 132px; resize: vertical; }
+    .contact-form .button { justify-self: start; border: 0; cursor: pointer; }
+    .contact-details { display: grid; align-content: start; gap: 14px; }
+    .contact-details a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(197, 164, 107, .65); text-underline-offset: 4px; }
+    .contact-details p { margin: 0; color: var(--muted); }
+    .contact-details .contact-card:last-child { background: transparent; }
+    .site-footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-inner p { margin: 0; }
+    .footer-top { color: var(--accent-light); }
+    :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(260px, .82fr); gap: 40px; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .package-card { min-height: auto; }
+      .package-description { min-height: 0; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(var(--max), calc(100% - 36px)); }
+      .header-inner { min-height: 70px; }
+      .nav-links { display: none; }
+      .mobile-menu { display: block; }
+      .hero { padding: 58px 0 52px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+      h1 { max-width: 11ch; font-size: clamp(3rem, 14vw, 4.35rem); }
+      .hero-photo { width: min(100%, 440px); justify-self: center; aspect-ratio: 4 / 4.4; }
+      .proof-grid { grid-template-columns: 1fr; padding-block: 8px; }
+      .proof-item { padding: 13px 4px; }
+      .proof-item + .proof-item { border-inline-start: 0; border-top: 1px solid var(--line); }
+      .section-heading { display: block; }
+      .section-intro { margin-top: 16px; }
+      .work-feature { grid-template-columns: 1fr; }
+      .work-image, .work-image img { min-height: 250px; max-height: 360px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
   </style>
 </head>
-<body class="antialiased">
-
-  <!-- Theme init -->
-  <script>
-    (function(){
-      const saved = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if(saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
-    })();
-  </script>
-
-  <!-- NAV -->
-  <nav class="fixed inset-x-0 top-4 z-50 px-6">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="assets/images/IMG_0679.JPG" alt="Abner Filmhouse" class="h-10 w-10 rounded-full object-cover ring-1 ring-white/5" loading="lazy" />
-        <div class="hidden sm:block text-sm text-[--muted]">Abner Filmhouse</div>
-      </div>
-      <div class="flex items-center gap-3">
-        <a href="#work" class="text-sm text-[--muted] hover:text-white">Work</a>
-        <a href="#packages" class="text-sm text-[--muted] hover:text-white">Packages</a>
-        <a href="#contact" class="text-sm text-[--muted] hover:text-white">Contact</a>
-        <a href="#contact" class="ml-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[--accent] text-black font-semibold shadow">Request a Quote</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <header class="min-h-screen flex items-center">
-    <div class="max-w-6xl mx-auto px-6 py-24 grid lg:grid-cols-2 gap-10 items-center">
-      <div class="space-y-6 fade-in">
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
-          Visual storytelling for weddings, birthdays, and music.
-        </h1>
-        <p class="max-w-xl text-[--muted]">
-  Cinematic videography focused on authentic emotion, clean storytelling, and unforgettable moments for families, churches, and musicians in the Bay Area.
-</p>
-        <div class="flex flex-wrap gap-3 items-center">
-          <a href="#packages" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[--accent] text-black font-semibold">Request a Quote</a>
-          <a href="#work" class="px-5 py-3 rounded-full border border-white/8 text-[--text]">See Work</a>
-        </div>
-        <p class="text-sm text-[--muted] mt-6">For other creative projects or collaborations, <a href="#contact" class="underline">contact me</a>.</p>
-      </div>
-
-      <!-- Imagen Hero reemplazando Vidflow -->
-      <div class="fade-in">
-        <div style="position: relative; padding: 20px; height: 650px;" class="rounded-2xl overflow-hidden glass flex items-center justify-center">
-          <img src="assets/images/Hero-2.jpeg" 
-               alt="Hero-3.jpg" 
-               class="object-cover w-full h-full rounded-2xl" 
-               loading="lazy" />
-        </div>
-        <p class="text-xs text-[--muted] mt-3">Watch a selection of highlights and full event reels.</p>
-      </div>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Abner Filmhouse home">
+        <img src="assets/images/IMG_0679.JPG" alt="" />
+        <span class="brand-name">
+          <strong>Abner Filmhouse</strong>
+          <span>Bay Area filmmaker</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#packages">Packages</a>
+        <a href="#contact">Contact</a>
+        <a class="button" href="#contact">Request a quote <span aria-hidden="true">↗</span></a>
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#work">Work</a>
+          <a href="#packages">Packages</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact">Request a quote</a>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <!-- STATS -->
-  <section class="py-12">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 glass rounded-2xl p-6">
-        <div class="text-center">
-          <div class="text-2xl font-bold">6+</div>
-          <div class="text-sm text-[--muted]">Years creating</div>
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Weddings · Events · Music · Bay Area</p>
+          <h1>Visual storytelling for weddings, birthdays, and music.</h1>
+          <p class="hero-copy">Cinematic videography focused on authentic emotion, clean storytelling, and unforgettable moments for families, churches, and musicians in the Bay Area.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Request a quote <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#work">View the work</a>
+          </div>
+          <p class="hero-note">For other creative projects or collaborations, <a href="#contact">get in touch</a>.</p>
         </div>
-        <div class="text-center">
-          <div class="text-2xl font-bold">$800</div>
-          <div class="text-sm text-[--muted]">Signature package</div>
-        </div>
-        <div class="text-center">
-          <div class="text-2xl font-bold">ES / EN</div>
-          <div class="text-sm text-[--muted]">Bilingual</div>
-        </div>
-        <div class="text-center">
-          <div class="text-2xl font-bold">Bay Area</div>
-          <div class="text-sm text-[--muted]">Available locally</div>
-        </div>
+        <figure class="hero-photo">
+          <img src="assets/images/Hero-2.jpeg" alt="A young child in a red dress at an outdoor celebration" fetchpriority="high" />
+          <figcaption class="photo-label"><span>Moments worth keeping</span><span>Bay Area · California</span></figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- WORK -->
-  <section id="work" class="py-16">
-    <div class="max-w-6xl mx-auto px-6">
-      <h2 class="text-3xl font-bold mb-6">Featured Work</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <a href="https://youtube.com/@abnerfilmhouse" target="_blank" class="block rounded-2xl overflow-hidden glass p-4">
-          <div class="aspect-video bg-zinc-800 grid place-items-center text-[--muted]">Wedding Highlight</div>
-          <div class="mt-3 text-sm">Wedding highlight film</div>
-        </a>
-        <a href="https://youtube.com/@abnerfilmhouse" target="_blank" class="block rounded-2xl overflow-hidden glass p-4">
-          <div class="aspect-video bg-zinc-800 grid place-items-center text-[--muted]">Quinceañera Film</div>
-          <div class="mt-3 text-sm">Quinceañera highlight</div>
-        </a>
-        <a href="https://youtube.com/@abnerfilmhouse" target="_blank" class="block rounded-2xl overflow-hidden glass p-4">
-          <div class="aspect-video bg-zinc-800 grid place-items-center text-[--muted]">Church Event</div>
-          <div class="mt-3 text-sm">Service & rehearsal</div>
+    <section class="proof-strip" aria-label="About the service">
+      <div class="container proof-grid">
+        <div class="proof-item"><strong>6+ years</strong><span>creating meaningful films</span></div>
+        <div class="proof-item"><strong>ES / EN</strong><span>bilingual service</span></div>
+        <div class="proof-item"><strong>Bay Area</strong><span>available locally</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selected story</p>
+            <h2>Featured work</h2>
+          </div>
+          <p class="section-intro">Watch a selection of wedding, celebration, and event films from Abner Filmhouse.</p>
+        </div>
+        <a class="work-feature" href="https://youtube.com/@abnerfilmhouse" target="_blank" rel="noopener noreferrer">
+          <div class="work-image">
+            <img src="assets/images/alondra_1.jpeg" alt="Portrait in a long dress in a garden" loading="lazy" />
+            <span class="play-mark" aria-hidden="true">▶</span>
+          </div>
+          <div class="work-copy">
+            <p class="eyebrow">Weddings · celebrations · events</p>
+            <h3>Real moments, thoughtfully filmed.</h3>
+            <p>Explore event highlights and full films on the Abner Filmhouse channel.</p>
+            <span class="text-link">Watch the films <span aria-hidden="true">→</span></span>
+          </div>
         </a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PACKAGES -->
-  <section id="packages" class="py-16">
-    <div class="max-w-4xl mx-auto px-6">
-      <h2 class="text-3xl font-bold mb-6">Packages</h2>
-
-      <article class="rounded-2xl glass p-6 mb-6">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div class="flex-1">
-            <h3 class="text-2xl font-semibold">Essence Package</h3>
-            <p class="text-sm text-[--muted] mt-2">Coverage for intimate events — short highlight, basic edits and downloadable files.</p>
-            <ul class="mt-3 text-sm text-[--muted] list-disc list-inside space-y-1">
+    <section class="section" id="packages">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Clear options for your day</p>
+            <h2>Packages</h2>
+          </div>
+          <p class="section-intro">Choose the level of coverage that fits your celebration. Reach out with your date and location to get started.</p>
+        </div>
+        <div class="packages-grid">
+          <article class="package-card">
+            <h3>Essence Package</h3>
+            <p class="package-description">Coverage for intimate events — short highlight, basic edits and downloadable files.</p>
+            <ul>
               <li>2 hours coverage</li>
               <li>One-camera setup</li>
               <li>Highlight (1–2 min)</li>
             </ul>
-          </div>
-          <div class="w-full sm:w-40 text-right">
-            <div class="text-3xl font-bold">$700</div>
-            <a href="#contact" class="mt-3 inline-block px-4 py-2 rounded-full bg-[--accent] text-black font-semibold">Book</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="rounded-2xl glass p-6 mb-6 border-2 border-[--accent]">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div class="flex-1">
-            <h3 class="text-2xl font-semibold">Signature Package</h3>
-            <p class="text-sm text-[--muted] mt-2">Includes everything in Essence plus extra coverage and finer edits.</p>
-            <ul class="mt-3 text-sm text-[--muted] list-disc list-inside space-y-1">
+            <div class="package-bottom">
+              <strong class="package-price">$700</strong>
+              <a class="button button-secondary" href="#contact">Ask about it</a>
+            </div>
+          </article>
+          <article class="package-card featured">
+            <h3>Signature Package</h3>
+            <p class="package-description">Includes everything in Essence plus extra coverage and finer edits.</p>
+            <ul>
               <li>5 hours coverage</li>
               <li>Two-camera option</li>
               <li>Highlight (3–5 min)</li>
-              <li>Color grade & music mix</li>
+              <li>Color grade &amp; music mix</li>
             </ul>
-          </div>
-          <div class="w-full sm:w-40 text-right">
-            <div class="text-3xl font-bold">$800</div>
-            <a href="#contact" class="mt-3 inline-block px-4 py-2 rounded-full bg-[--accent] text-black font-semibold">Book</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="rounded-2xl glass p-6 mb-6">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-          <div class="flex-1">
-            <h3 class="text-2xl font-semibold">Cinematic Package</h3>
-            <p class="text-sm text-[--muted] mt-2">Full coverage with cinematic edits, extended timeline and premium deliverables.</p>
-            <ul class="mt-3 text-sm text-[--muted] list-disc list-inside space-y-1">
+            <div class="package-bottom">
+              <strong class="package-price">$800</strong>
+              <a class="button" href="#contact">Ask about it</a>
+            </div>
+          </article>
+          <article class="package-card">
+            <h3>Cinematic Package</h3>
+            <p class="package-description">Full coverage with cinematic edits, extended timeline and premium deliverables.</p>
+            <ul>
               <li>8 hours coverage</li>
               <li>Multi-camera setup</li>
               <li>Director-style edit (5–7 min)</li>
               <li>Extras on request</li>
             </ul>
-          </div>
-          <div class="w-full sm:w-40 text-right">
-            <div class="text-3xl font-bold">$950</div>
-            <a href="#contact" class="mt-3 inline-block px-4 py-2 rounded-full bg-[--accent] text-black font-semibold">Book</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="py-16">
-    <div class="max-w-4xl mx-auto px-6">
-      <h2 class="text-3xl font-bold mb-4">Contact</h2>
-      <p class="text-[--muted] mb-6">Questions, bookings or other projects — feel free to reach out.</p>
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="rounded-2xl glass p-6">
-          <h3 class="font-semibold mb-2">Message me</h3>
-          <form onsubmit="event.preventDefault(); const f=new FormData(event.target); const name=f.get('name'); const email=f.get('email'); const msg=f.get('message'); window.location.href=`mailto:abnerfilmhouse@gmail.com?subject=Booking request from ${name}&body=${encodeURIComponent(String(msg))}%0D%0A%0D%0AContact: ${email}`">
-            <div class="grid gap-3">
-              <input name="name" placeholder="Your name" required class="rounded-xl p-3 bg-transparent border border-white/6" />
-              <input name="email" type="email" placeholder="Email" required class="rounded-xl p-3 bg-transparent border border-white/6" />
-              <textarea name="message" rows="5" placeholder="Tell me about your event (date, city, hours)..." required class="rounded-xl p-3 bg-transparent border border-white/6"></textarea>
-              <button type="submit" class="mt-2 inline-flex px-4 py-2 rounded-full bg-[--accent] text-black font-semibold">Request a Quote</button>
+            <div class="package-bottom">
+              <strong class="package-price">$950</strong>
+              <a class="button button-secondary" href="#contact">Ask about it</a>
             </div>
-          </form>
+          </article>
         </div>
-        <div class="space-y-4">
-          <div class="rounded-2xl glass p-6">
-            <h3 class="font-semibold mb-2">Contact details</h3>
-            <p class="text-[--muted]">Instagram: <a href="https://instagram.com/abnerfilmhouse" target="_blank" class="underline">@abnerfilmhouse</a></p>
-            <p class="text-[--muted]">Email: <a href="mailto:abnerfilmhouse@gmail.com" class="underline">abnerfilmhouse@gmail.com</a></p>
-            <p class="text-[--muted]">Phone: <a href="tel:+19252762331" class="underline">+1 (925) 276-2331</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Start a conversation</p>
+            <h2>Tell me about your event</h2>
           </div>
-          <div class="rounded-2xl glass p-6">
-            <h3 class="font-semibold mb-2">Other projects</h3>
-            <p class="text-[--muted]">For other creative projects or collaborations, contact me and I'll be glad to discuss ideas and availability.</p>
+          <p class="section-intro">Questions, bookings, or another creative project — share a few details and I’ll be glad to help.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Request a quote</h3>
+            <p>Include your event date, city, and the coverage you have in mind.</p>
+            <form class="contact-form" id="quote-form">
+              <input name="name" placeholder="Your name" autocomplete="name" required />
+              <input name="email" type="email" placeholder="Email address" autocomplete="email" required />
+              <textarea name="message" placeholder="Tell me about your event..." required></textarea>
+              <button class="button" type="submit">Continue by email <span aria-hidden="true">↗</span></button>
+            </form>
+          </div>
+          <div class="contact-details">
+            <div class="contact-card">
+              <h3>Contact details</h3>
+              <p>Instagram: <a href="https://instagram.com/abnerfilmhouse" target="_blank" rel="noopener noreferrer">@abnerfilmhouse</a></p>
+              <p>Email: <a href="mailto:abnerfilmhouse@gmail.com">abnerfilmhouse@gmail.com</a></p>
+              <p>Phone: <a href="tel:+19252762331">+1 (925) 276-2331</a></p>
+            </div>
+            <div class="contact-card">
+              <h3>Other projects</h3>
+              <p>For other creative projects or collaborations, get in touch and we can discuss ideas and availability.</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- FOOTER -->
-  <footer class="py-8">
-    <div class="max-w-6xl mx-auto px-6 text-center text-[--muted]">
-      <p>© 2025 Abner Filmhouse — Built with care.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Abner Filmhouse</p>
+      <a class="footer-top" href="#top">Back to top ↑</a>
     </div>
   </footer>
-
   <script>
-    // simple reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-    }, {threshold: 0.08});
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("quote-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = String(form.get("name") || "");
+      const email = String(form.get("email") || "");
+      const message = String(form.get("message") || "");
+      const subject = encodeURIComponent("Booking request from " + name);
+      const body = encodeURIComponent(message + "\n\nName: " + name + "\nEmail: " + email);
+      window.location.href = "mailto:abnerfilmhouse@gmail.com?subject=" + subject + "&body=" + body;
+    });
+    document.querySelectorAll(".mobile-nav a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        document.querySelector(".mobile-menu").open = false;
+      });
+    });
   </script>
 </body>
 </html>
