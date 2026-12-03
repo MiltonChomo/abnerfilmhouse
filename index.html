@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Cinematic wedding, quinceañera, music, and event films by Abner Filmhouse in the Bay Area. Bilingual service in English and Spanish." />
+  <meta name="description" content="Cinematic wedding, quinceañera, church event, and celebration films by Abner Filmhouse. Bilingual service in English and Spanish." />
   <title>Abner Filmhouse | Cinematic Films for Your Story</title>
   <link rel="canonical" href="https://abnerfilmhouse.com" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -11,7 +11,7 @@
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:title" content="Abner Filmhouse | Cinematic Films for Your Story" />
-  <meta property="og:description" content="Wedding, quinceañera, music, and event films in the Bay Area." />
+  <meta property="og:description" content="Wedding, quinceañera, church event, and celebration films." />
   <meta property="og:image" content="https://abnerfilmhouse.com/assets/images/henry-paz-wedding.webp" />
   <meta property="og:url" content="https://abnerfilmhouse.com" />
   <meta property="og:type" content="website" />
@@ -170,14 +170,11 @@
     .experience-card { position: relative; display: block; flex: 0 0 clamp(230px, 25vw, 340px); height: clamp(200px, 22vw, 278px); overflow: hidden; border: 1px solid rgba(30,63,100,.12); border-radius: 20px; background: #d9e6f4; box-shadow: 0 16px 36px rgba(31,65,103,.12); }
     .experience-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .experience-set .experience-card:nth-child(3n + 2) img { object-position: center 42%; }
-    .experience-inline-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #09121f; }
-    .experience-live-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,12,22,.65), transparent 58%); pointer-events: none; }
-    .experience-live-label { position: absolute; z-index: 1; right: 16px; bottom: 15px; left: 16px; color: #fff; font-size: .83rem; font-weight: 650; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
+    .experience-preview-frame { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
     .experience-video-card { padding: 0; color: #fff; cursor: pointer; text-align: left; }
     .experience-video-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,12,22,.74), transparent 62%); pointer-events: none; }
-    .experience-play { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; width: 58px; height: 58px; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(10,20,34,.42); font-size: 1.15rem; }
     .experience-video-title { position: absolute; z-index: 1; right: 16px; bottom: 15px; left: 16px; font-size: .83rem; font-weight: 650; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
-    .experience-video-card:hover .experience-play { background: rgba(47,109,169,.9); }
+    .experience-video-badge { position: absolute; z-index: 1; top: 13px; left: 14px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.42); border-radius: 999px; background: rgba(7,12,20,.48); font-size: .61rem; font-weight: 700; letter-spacing: .1em; }
     @keyframes experience-scroll { from { transform: translateX(0); } to { transform: translateX(var(--loop-distance, -1900px)); } }
     .film-modal { width: min(1000px, calc(100% - 28px)); max-width: none; padding: 0; overflow: visible; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: #05070a; color: #fff; box-shadow: 0 30px 100px rgba(0,0,0,.55); }
     .film-modal::backdrop { background: rgba(4,7,12,.82); backdrop-filter: blur(5px); }
@@ -212,13 +209,6 @@
     .approach-points { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px 18px; margin: 22px 0 0; padding: 0; list-style: none; }
     .approach-points li { display: flex; align-items: center; gap: 10px; color: #e4e9f1; font-size: .88rem; }
     .approach-points li::before { content: "✓"; color: #8eb7ff; font-weight: 700; }
-    .youtube-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin-top: 48px; }
-    .youtube-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    .youtube-frame { aspect-ratio: 16 / 9; background: #000; }
-    .youtube-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-    .youtube-copy { padding: 18px 20px 21px; }
-    .youtube-copy h3 { margin: 0 0 7px; font-size: 1rem; letter-spacing: -.025em; }
-    .youtube-copy p { margin: 0; color: var(--muted); font-size: .84rem; }
     .photo-collection-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
     .photo-collection { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .photo-collection-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 19px 22px; }
@@ -250,7 +240,6 @@
       .nav-links { display: none; }
       .header-cta { display: none; }
       .mobile-menu { display: block; }
-      .youtube-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .photo-collection-grid { grid-template-columns: 1fr; }
       .photo-collection-grid .photo-collection:nth-child(3) { grid-column: auto; }
     }
@@ -284,7 +273,6 @@
       .service-grid { grid-template-columns: 1fr; }
       .service-card { min-height: auto; }
       .service-number { margin-bottom: 18px; }
-      .youtube-grid { grid-template-columns: 1fr; margin-top: 36px; }
       .photo-collection-frame { height: 500px; }
       .photo-collection-heading { align-items: flex-start; padding: 17px 18px; }
       .approach { grid-template-columns: 1fr; padding: 28px 23px; }
@@ -332,14 +320,14 @@
   <main>
     <section class="hero" id="top">
       <div class="container hero-content">
-        <p class="eyebrow">Weddings · Quinceañeras · Events · Bay Area</p>
+        <p class="eyebrow">Weddings · Quinceañeras · Church Events</p>
         <h1>Meaningful moments in film and photos</h1>
         <p class="hero-copy">Cinematic films and photography bring you back to the people, the feeling, and every moment worth reliving.</p>
         <div class="hero-actions">
           <a class="button" href="#photos">Explore my work <span aria-hidden="true">↗</span></a>
           <a class="button button-secondary" href="#videos">Watch the video</a>
         </div>
-        <p class="hero-note">Serving the Bay Area in English and Spanish. <a href="#photos">Browse photo galleries</a></p>
+        <p class="hero-note">Serving churches and celebrations in English and Spanish. <a href="#photos">Browse photo galleries</a></p>
       </div>
     </section>
 
@@ -353,42 +341,6 @@
             </video>
           </div>
         </article>
-        <div class="section-heading" style="margin-top: 58px;">
-          <div>
-            <p class="eyebrow">More films</p>
-            <h2>Stories in motion</h2>
-          </div>
-          <p class="section-intro">A few short films, playing right here on the site.</p>
-        </div>
-        <div class="youtube-grid" aria-label="Films from the Abner Filmhouse YouTube channel">
-          <article class="youtube-card">
-            <div class="youtube-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/9ulczDEUFwA?rel=0" title="Cinematic School Chasing Scene | Abner Filmhouse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-            <div class="youtube-copy">
-              <h3>Cinematic School Chasing Scene</h3>
-              <p>Senior’s Final</p>
-            </div>
-          </article>
-          <article class="youtube-card">
-            <div class="youtube-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/ZdtPS41PGQ0?rel=0" title="Climbing High Together | Abner Filmhouse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-            <div class="youtube-copy">
-              <h3>Climbing High Together</h3>
-              <p>A short film by Abner Filmhouse</p>
-            </div>
-          </article>
-          <article class="youtube-card">
-            <div class="youtube-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/AVjpZeO_EGk?rel=0" title="Hidden Beauty | Abner Filmhouse" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-            <div class="youtube-copy">
-              <h3>Hidden Beauty</h3>
-              <p>A short film by Abner Filmhouse</p>
-            </div>
-          </article>
-        </div>
       </div>
     </section>
 
@@ -396,23 +348,26 @@
       <div class="experience-copy">
         <p class="eyebrow">Experience</p>
         <h2 id="experience-heading"><span>50,000+</span> photos captured</h2>
-        <p>Countless hours behind the camera capturing weddings, quinceañeras, and life’s biggest celebrations in film and photography.</p>
+        <p>Countless hours capturing weddings, quinceañeras, church events, and life’s biggest celebrations in film and photography.</p>
       </div>
-      <div class="experience-marquee" aria-label="Wedding, quinceañera, and portrait photography highlights">
+      <div class="experience-marquee" aria-label="Wedding, quinceañera, church event, and portrait highlights">
         <div class="experience-track">
           <div class="experience-set">
             <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="Henry and Paz sharing a wedding-day moment" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="Quinceañera in a turquoise gown outdoors" loading="lazy" decoding="async" /></figure>
-            <figure class="experience-card experience-live-card"><video class="experience-inline-video" muted autoplay loop playsinline preload="none" poster="assets/images/abigahil-quince.webp" aria-label="Muted looping preview from Abigahil’s quinceañera film"></video><figcaption class="experience-live-label">XV film preview</figcaption></figure>
-            <button class="experience-card experience-video-card" type="button" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-label="Play Cinematic School Chasing Scene video">
+            <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-label="Open Cinematic School Chasing Scene">
               <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-              <span class="experience-play" aria-hidden="true">▶</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
-            </button>
+              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
+            </div>
             <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="Quinceañera portrait in a blue gown" loading="lazy" decoding="async" /></figure>
-            <button class="experience-card experience-video-card" type="button" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-label="Play Climbing High Together video">
+            <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-label="Open Climbing High Together">
               <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-              <span class="experience-play" aria-hidden="true">▶</span><span class="experience-video-title">Climbing High Together</span>
-            </button>
+              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Climbing High Together</span>
+            </div>
+            <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="AVjpZeO_EGk" data-video-title="Hidden Beauty" aria-label="Open Hidden Beauty">
+              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Hidden Beauty</span>
+            </div>
             <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="Young girl smiling in a garden portrait" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="Young girl holding a rose" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="Wedding party celebrating with the bride and groom" loading="lazy" decoding="async" /></figure>
@@ -420,16 +375,19 @@
           <div class="experience-set" aria-hidden="true" inert>
             <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="" loading="lazy" decoding="async" /></figure>
-            <figure class="experience-card experience-live-card" aria-hidden="true"><video class="experience-inline-video" muted autoplay loop playsinline preload="none" poster="assets/images/abigahil-quince.webp" tabindex="-1" aria-label=""></video><figcaption class="experience-live-label">XV film preview</figcaption></figure>
-            <button class="experience-card experience-video-card" type="button" tabindex="-1" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-hidden="true">
+            <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-hidden="true">
               <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-              <span class="experience-play" aria-hidden="true">▶</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
-            </button>
+              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
+            </div>
             <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="" loading="lazy" decoding="async" /></figure>
-            <button class="experience-card experience-video-card" type="button" tabindex="-1" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-hidden="true">
+            <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-hidden="true">
               <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
-              <span class="experience-play" aria-hidden="true">▶</span><span class="experience-video-title">Climbing High Together</span>
-            </button>
+              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Climbing High Together</span>
+            </div>
+            <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="AVjpZeO_EGk" data-video-title="Hidden Beauty" aria-hidden="true">
+              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
+              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Hidden Beauty</span>
+            </div>
             <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="" loading="lazy" decoding="async" /></figure>
@@ -530,7 +488,7 @@
             <ul class="approach-points">
               <li>6+ years creating meaningful films</li>
               <li>Service in English &amp; Spanish</li>
-              <li>Available throughout the Bay Area</li>
+              <li>Serving churches, weddings, and quinceañeras</li>
               <li>Coverage shaped around your event</li>
             </ul>
           </div>
@@ -649,81 +607,6 @@
       startFeaturedPreview();
     }
 
-    const experiencePreviewVideos = document.querySelectorAll(".experience-inline-video");
-    const experienceVideoPlayers = new WeakMap();
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    function playExperiencePreview(video) {
-      const start = previewStart;
-      const end = previewEnd;
-      if (video.currentTime < start || video.currentTime >= end) {
-        try { video.currentTime = start; } catch (error) {}
-      }
-      video.play().catch(function () {});
-    }
-    experiencePreviewVideos.forEach(function (video) {
-      video.addEventListener("timeupdate", function () {
-        if (video.dataset.visible === "true" && video.currentTime >= previewEnd) video.currentTime = previewStart;
-      });
-      video.addEventListener("loadedmetadata", function () {
-        if (video.dataset.visible === "true") playExperiencePreview(video);
-      });
-    });
-    function startExperiencePreview(video) {
-      if (reducedMotion.matches) return;
-      video.muted = true;
-      if (video.dataset.initialized === "true") {
-        const player = experienceVideoPlayers.get(video);
-        if (player) player.startLoad(previewStart);
-        if (video.readyState >= 1) playExperiencePreview(video);
-        return;
-      }
-      if (video.dataset.loading === "true") return;
-      video.dataset.loading = "true";
-      if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.dataset.initialized = "true";
-        video.dataset.loading = "false";
-        video.src = featuredVideoSource;
-        video.load();
-        return;
-      }
-      loadHlsLibrary().then(function (Hls) {
-        video.dataset.loading = "false";
-        if (!Hls || !Hls.isSupported() || video.dataset.visible !== "true") return;
-        video.dataset.initialized = "true";
-        const player = new Hls({ autoStartLoad: false, maxBufferLength: 6, maxMaxBufferLength: 12, backBufferLength: 0 });
-        experienceVideoPlayers.set(video, player);
-        player.loadSource(featuredVideoSource);
-        player.attachMedia(video);
-        player.on(Hls.Events.MANIFEST_PARSED, function () {
-          if (video.dataset.visible === "true") {
-            player.startLoad(previewStart);
-            playExperiencePreview(video);
-          }
-        });
-      }).catch(function () {});
-    }
-    function observeExperiencePreviewVideos() {
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            const video = entry.target;
-            video.dataset.visible = String(entry.isIntersecting);
-            if (entry.isIntersecting) {
-              startExperiencePreview(video);
-            } else {
-              video.pause();
-              const player = experienceVideoPlayers.get(video);
-              if (player) player.stopLoad();
-            }
-          });
-        }, { rootMargin: "80px", threshold: 0.1 });
-        experiencePreviewVideos.forEach(function (video) { observer.observe(video); });
-      } else if (!reducedMotion.matches) {
-        experiencePreviewVideos.forEach(startExperiencePreview);
-      }
-    }
-    observeExperiencePreviewVideos();
-
     const experienceMarquee = document.querySelector(".experience-marquee");
     const experienceTrack = document.querySelector(".experience-track");
     const experienceSet = document.querySelector(".experience-set");
@@ -754,11 +637,51 @@
 
     const filmModal = document.getElementById("film-modal");
     const filmModalPlayer = document.getElementById("film-modal-player");
+    const experienceVideoCards = document.querySelectorAll(".experience-video-card");
+    let filmModalOpen = false;
+    function setExperienceCardPreview(card, shouldPlay) {
+      const existingFrame = card.querySelector(".experience-preview-frame");
+      if (!shouldPlay || filmModalOpen) {
+        if (existingFrame) existingFrame.remove();
+        return;
+      }
+      if (existingFrame) return;
+      const videoId = card.dataset.videoId;
+      const title = card.dataset.videoTitle || "Abner Filmhouse video";
+      const iframe = document.createElement("iframe");
+      iframe.className = "experience-preview-frame";
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&mute=1&playsinline=1&loop=1&playlist=" + encodeURIComponent(videoId) + "&controls=0&rel=0&iv_load_policy=3";
+      iframe.title = title + " muted preview";
+      iframe.loading = "eager";
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.tabIndex = -1;
+      card.appendChild(iframe);
+    }
+    function refreshExperiencePreviews() {
+      experienceVideoCards.forEach(function (card) {
+        const bounds = card.getBoundingClientRect();
+        const nearby = bounds.bottom > -60 && bounds.top < window.innerHeight + 60 && bounds.right > -60 && bounds.left < window.innerWidth + 60;
+        setExperienceCardPreview(card, nearby);
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      const experiencePreviewObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          setExperienceCardPreview(entry.target, entry.isIntersecting);
+        });
+      }, { rootMargin: "48px", threshold: 0.15 });
+      experienceVideoCards.forEach(function (card) { experiencePreviewObserver.observe(card); });
+    } else {
+      refreshExperiencePreviews();
+      window.addEventListener("scroll", refreshExperiencePreviews, { passive: true });
+      window.addEventListener("resize", refreshExperiencePreviews, { passive: true });
+    }
     function closeFilmModal() {
       if (filmModal.open) filmModal.close();
     }
     document.querySelectorAll(".experience-video-card:not([aria-hidden='true'])").forEach(function (card) {
-      card.addEventListener("click", function () {
+      function openFilm() {
         const videoId = card.dataset.videoId;
         const title = card.dataset.videoTitle || "Abner Filmhouse video";
         const iframe = document.createElement("iframe");
@@ -770,8 +693,17 @@
         iframe.allowFullscreen = true;
         filmModalPlayer.replaceChildren(iframe);
         filmModal.setAttribute("aria-label", title);
+        filmModalOpen = true;
+        experienceVideoCards.forEach(function (videoCard) { setExperienceCardPreview(videoCard, false); });
         filmModal.showModal();
         experienceMarquee.classList.add("video-open");
+      }
+      card.addEventListener("click", openFilm);
+      card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openFilm();
+        }
       });
     });
     filmModal.querySelector(".film-modal-close").addEventListener("click", closeFilmModal);
@@ -781,6 +713,8 @@
     filmModal.addEventListener("close", function () {
       filmModalPlayer.replaceChildren();
       experienceMarquee.classList.remove("video-open");
+      filmModalOpen = false;
+      refreshExperiencePreviews();
     });
     document.getElementById("quote-form").addEventListener("submit", function (event) {
       event.preventDefault();
