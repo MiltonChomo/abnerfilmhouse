@@ -170,6 +170,9 @@
     .experience-card { position: relative; display: block; flex: 0 0 clamp(230px, 25vw, 340px); height: clamp(200px, 22vw, 278px); overflow: hidden; border: 1px solid rgba(30,63,100,.12); border-radius: 20px; background: #d9e6f4; box-shadow: 0 16px 36px rgba(31,65,103,.12); }
     .experience-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .experience-set .experience-card:nth-child(3n + 2) img { object-position: center 42%; }
+    .experience-inline-video { display: block; width: 100%; height: 100%; object-fit: cover; background: #09121f; }
+    .experience-live-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,12,22,.65), transparent 58%); pointer-events: none; }
+    .experience-live-label { position: absolute; z-index: 1; right: 16px; bottom: 15px; left: 16px; color: #fff; font-size: .83rem; font-weight: 650; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
     .experience-video-card { padding: 0; color: #fff; cursor: pointer; text-align: left; }
     .experience-video-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,12,22,.74), transparent 62%); pointer-events: none; }
     .experience-play { position: absolute; z-index: 1; top: 50%; left: 50%; display: grid; width: 58px; height: 58px; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(10,20,34,.42); font-size: 1.15rem; }
@@ -400,6 +403,7 @@
           <div class="experience-set">
             <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="Henry and Paz sharing a wedding-day moment" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="Quinceañera in a turquoise gown outdoors" loading="lazy" decoding="async" /></figure>
+            <figure class="experience-card experience-live-card"><video class="experience-inline-video" muted autoplay loop playsinline preload="none" poster="assets/images/abigahil-quince.webp" aria-label="Muted looping preview from Abigahil’s quinceañera film"></video><figcaption class="experience-live-label">XV film preview</figcaption></figure>
             <button class="experience-card experience-video-card" type="button" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-label="Play Cinematic School Chasing Scene video">
               <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
               <span class="experience-play" aria-hidden="true">▶</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
@@ -416,6 +420,7 @@
           <div class="experience-set" aria-hidden="true" inert>
             <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="" loading="lazy" decoding="async" /></figure>
             <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="" loading="lazy" decoding="async" /></figure>
+            <figure class="experience-card experience-live-card" aria-hidden="true"><video class="experience-inline-video" muted autoplay loop playsinline preload="none" poster="assets/images/abigahil-quince.webp" tabindex="-1" aria-label=""></video><figcaption class="experience-live-label">XV film preview</figcaption></figure>
             <button class="experience-card experience-video-card" type="button" tabindex="-1" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-hidden="true">
               <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
               <span class="experience-play" aria-hidden="true">▶</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
@@ -643,6 +648,81 @@
       featuredVisible = true;
       startFeaturedPreview();
     }
+
+    const experiencePreviewVideos = document.querySelectorAll(".experience-inline-video");
+    const experienceVideoPlayers = new WeakMap();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function playExperiencePreview(video) {
+      const start = previewStart;
+      const end = previewEnd;
+      if (video.currentTime < start || video.currentTime >= end) {
+        try { video.currentTime = start; } catch (error) {}
+      }
+      video.play().catch(function () {});
+    }
+    experiencePreviewVideos.forEach(function (video) {
+      video.addEventListener("timeupdate", function () {
+        if (video.dataset.visible === "true" && video.currentTime >= previewEnd) video.currentTime = previewStart;
+      });
+      video.addEventListener("loadedmetadata", function () {
+        if (video.dataset.visible === "true") playExperiencePreview(video);
+      });
+    });
+    function startExperiencePreview(video) {
+      if (reducedMotion.matches) return;
+      video.muted = true;
+      if (video.dataset.initialized === "true") {
+        const player = experienceVideoPlayers.get(video);
+        if (player) player.startLoad(previewStart);
+        if (video.readyState >= 1) playExperiencePreview(video);
+        return;
+      }
+      if (video.dataset.loading === "true") return;
+      video.dataset.loading = "true";
+      if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.dataset.initialized = "true";
+        video.dataset.loading = "false";
+        video.src = featuredVideoSource;
+        video.load();
+        return;
+      }
+      loadHlsLibrary().then(function (Hls) {
+        video.dataset.loading = "false";
+        if (!Hls || !Hls.isSupported() || video.dataset.visible !== "true") return;
+        video.dataset.initialized = "true";
+        const player = new Hls({ autoStartLoad: false, maxBufferLength: 6, maxMaxBufferLength: 12, backBufferLength: 0 });
+        experienceVideoPlayers.set(video, player);
+        player.loadSource(featuredVideoSource);
+        player.attachMedia(video);
+        player.on(Hls.Events.MANIFEST_PARSED, function () {
+          if (video.dataset.visible === "true") {
+            player.startLoad(previewStart);
+            playExperiencePreview(video);
+          }
+        });
+      }).catch(function () {});
+    }
+    function observeExperiencePreviewVideos() {
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            const video = entry.target;
+            video.dataset.visible = String(entry.isIntersecting);
+            if (entry.isIntersecting) {
+              startExperiencePreview(video);
+            } else {
+              video.pause();
+              const player = experienceVideoPlayers.get(video);
+              if (player) player.stopLoad();
+            }
+          });
+        }, { rootMargin: "80px", threshold: 0.1 });
+        experiencePreviewVideos.forEach(function (video) { observer.observe(video); });
+      } else if (!reducedMotion.matches) {
+        experiencePreviewVideos.forEach(startExperiencePreview);
+      }
+    }
+    observeExperiencePreviewVideos();
 
     const experienceMarquee = document.querySelector(".experience-marquee");
     const experienceTrack = document.querySelector(".experience-track");
