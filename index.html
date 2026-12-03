@@ -145,13 +145,11 @@
     .watch-link { display: inline-flex; align-items: center; gap: 10px; color: white; font-size: .9rem; font-weight: 700; }
     .watch-link:hover { color: #c9dcff; }
     .play-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(255,255,255,.1); font-size: .76rem; }
-    .video-feature { display: grid; grid-template-columns: 1.25fr .75fr; gap: 28px; align-items: center; padding: 18px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(140deg, rgba(76,141,255,.10), rgba(16,20,28,.94) 52%), var(--surface); }
-    .video-frame { overflow: hidden; border-radius: 17px; background: #000; aspect-ratio: 16 / 9; }
+    #videos.section { padding-top: 0; }
+    #videos .container { width: min(1440px, calc(100% - 48px)); }
+    .video-feature { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; }
+    .video-frame { overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: #000; aspect-ratio: 16 / 9; box-shadow: 0 32px 100px rgba(0,0,0,.36); }
     .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .video-copy { padding: 18px clamp(8px, 3vw, 32px) 18px 0; }
-    .video-copy .eyebrow { margin-bottom: 12px; }
-    .video-copy h3 { margin: 0 0 12px; font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -.05em; line-height: 1.08; }
-    .video-copy p:not(.eyebrow) { color: var(--muted); }
     .section { padding: clamp(76px, 10vw, 112px) 0; }
     .section + .section { border-top: 1px solid var(--line); }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
@@ -229,8 +227,8 @@
       .hero-copy { font-size: 1rem; }
       .showcase { grid-template-columns: 1fr; }
       .showcase-frame { min-height: 330px; }
-      .video-feature { grid-template-columns: 1fr; gap: 4px; padding: 12px; }
-      .video-copy { padding: 18px 10px 14px; }
+      #videos .container { width: min(1440px, calc(100% - 36px)); }
+      .video-feature { padding: 0; }
       .showcase-frame img { object-position: 47% center; }
       .showcase-frame::after { background: linear-gradient(0deg, rgba(5,8,13,.78), transparent 78%); }
       .showcase-copy { inset: auto 20px 22px; }
@@ -293,25 +291,12 @@
 
     <section class="section" id="videos">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Featured video</p>
-            <h2>A moment worth reliving.</h2>
-          </div>
-          <p class="section-intro">A short preview from Abigahil’s quinceañera celebration.</p>
-        </div>
-        <article class="video-feature">
+        <article class="video-feature" aria-label="Abner Filmhouse video preview">
           <div class="video-frame">
-            <video id="featured-video" controls autoplay muted playsinline preload="none" aria-label="Video preview: De Niña A Mujer" poster="assets/images/abigahil-quince.webp">
+            <video id="featured-video" controls autoplay muted playsinline preload="none" aria-label="Abner Filmhouse video preview" poster="assets/images/abigahil-quince.webp">
               <source src="https://dcdn-global.content.vidflow.co/5019c023/studio/43be12a3/videos/fadcbd46-2ae2c5cd/u/Abigahil_Estrada.ism/v.m3u8" type="application/vnd.apple.mpegurl" />
               Your browser does not support this video.
             </video>
-          </div>
-          <div class="video-copy">
-            <p class="eyebrow">Quinceañera highlight</p>
-            <h3>De Niña A Mujer</h3>
-            <p>A special moment from Abigahil’s quinceañera, as she walks in her white dress.</p>
-            <a class="button button-secondary" href="https://galleries.vidflow.co/odiicjt7" target="_blank" rel="noopener noreferrer">View the full XV gallery <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
