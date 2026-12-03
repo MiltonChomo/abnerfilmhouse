@@ -150,6 +150,27 @@
     .video-feature { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; }
     .video-frame { overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: #000; aspect-ratio: 1280 / 544; box-shadow: 0 32px 100px rgba(0,0,0,.36); }
     .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .experience-section {
+      overflow: hidden;
+      padding: clamp(68px, 9vw, 102px) 0 clamp(66px, 8vw, 90px);
+      border-block: 1px solid #dbe7f5;
+      background: linear-gradient(125deg, #f9fcff 0%, #edf5ff 54%, #f8fbff 100%);
+      color: #13243a;
+    }
+    .experience-inner { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+    .experience-copy { max-width: 760px; margin: 0 auto 42px; text-align: center; }
+    .experience-copy .eyebrow { margin-bottom: 15px; color: #4778ad; }
+    .experience-copy h2 { margin: 0; color: #13243a; font-size: clamp(2.4rem, 5.5vw, 4.25rem); letter-spacing: -.065em; line-height: .98; }
+    .experience-copy h2 span { display: block; color: #2f6da9; font-size: clamp(3.8rem, 9vw, 7rem); letter-spacing: -.085em; line-height: .94; }
+    .experience-copy > p:last-child { max-width: 620px; margin: 19px auto 0; color: #52647a; font-size: clamp(.98rem, 1.5vw, 1.1rem); line-height: 1.7; }
+    .experience-marquee { overflow: hidden; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+    .experience-track { display: flex; width: max-content; gap: 18px; animation: experience-scroll 48s linear infinite; }
+    .experience-marquee:hover .experience-track { animation-play-state: paused; }
+    .experience-card { flex: 0 0 clamp(230px, 25vw, 340px); height: clamp(200px, 22vw, 278px); overflow: hidden; border: 1px solid rgba(30,63,100,.12); border-radius: 20px; background: #d9e6f4; box-shadow: 0 16px 36px rgba(31,65,103,.12); }
+    .experience-card img { width: 100%; height: 100%; object-fit: cover; }
+    .experience-card:nth-child(3n + 2) img { object-position: center 42%; }
+    @keyframes experience-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .photo-collection-grid .photo-collection:nth-child(3) { grid-column: 1 / -1; }
     .section { padding: clamp(76px, 10vw, 112px) 0; }
     .section + .section { border-top: 1px solid var(--line); }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
@@ -216,6 +237,7 @@
       .mobile-menu { display: block; }
       .youtube-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .photo-collection-grid { grid-template-columns: 1fr; }
+      .photo-collection-grid .photo-collection:nth-child(3) { grid-column: auto; }
     }
     @media (max-width: 680px) {
       .container { width: min(var(--max), calc(100% - 36px)); }
@@ -227,6 +249,12 @@
       .brand::before, .brand::after { content: none; }
       .mobile-menu { grid-column: 3; }
       .hero { padding: 74px 0 58px; }
+      .experience-inner { width: min(1240px, calc(100% - 24px)); }
+      .experience-copy { margin-bottom: 30px; padding-inline: 10px; }
+      .experience-copy h2 { font-size: 2.25rem; }
+      .experience-copy h2 span { font-size: 4.15rem; }
+      .experience-track { gap: 12px; animation-duration: 38s; }
+      .experience-card { flex-basis: 72vw; height: 56vw; max-height: 270px; border-radius: 16px; }
       h1 { max-width: none; font-size: 1.625rem; font-weight: 600; letter-spacing: normal; line-height: 1.25; }
       .hero-copy { font-size: 1rem; }
       .showcase { grid-template-columns: 1fr; }
@@ -252,6 +280,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .experience-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+      .experience-track { animation: none !important; }
     }
   </style>
 </head>
@@ -264,6 +294,7 @@
       </a>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#videos">Videos</a>
+        <a href="#experience">Experience</a>
         <a href="#photos">Photos</a>
         <a href="#services">Services</a>
       </nav>
@@ -272,6 +303,7 @@
         <summary>Menu</summary>
         <nav class="mobile-nav" aria-label="Mobile navigation">
           <a href="#videos">Videos</a>
+          <a href="#experience">Experience</a>
           <a href="#photos">Photos</a>
           <a href="#services">Services</a>
           <a href="#contact">Contact</a>
@@ -343,6 +375,30 @@
       </div>
     </section>
 
+    <section class="experience-section" id="experience" aria-labelledby="experience-heading">
+      <div class="experience-copy">
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-heading"><span>50,000+</span> photos captured</h2>
+        <p>Countless hours behind the camera capturing weddings, quinceañeras, and life’s biggest celebrations in film and photography.</p>
+      </div>
+      <div class="experience-marquee" aria-label="Wedding, quinceañera, and portrait photography highlights">
+        <div class="experience-track">
+          <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="Henry and Paz sharing a wedding-day moment" loading="lazy" /></figure>
+          <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="Quinceañera in a turquoise gown outdoors" loading="lazy" /></figure>
+          <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="Quinceañera portrait in a blue gown" loading="lazy" /></figure>
+          <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="Young girl smiling in a garden portrait" loading="lazy" /></figure>
+          <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="Young girl holding a rose" loading="lazy" /></figure>
+          <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="Wedding party celebrating with the bride and groom" loading="lazy" /></figure>
+          <figure class="experience-card" aria-hidden="true"><img src="assets/images/henry-paz-wedding.webp" alt="" loading="lazy" /></figure>
+          <figure class="experience-card" aria-hidden="true"><img src="assets/images/ashley-afh2026.jpg" alt="" loading="lazy" /></figure>
+          <figure class="experience-card" aria-hidden="true"><img src="assets/images/abigahil-quince.webp" alt="" loading="lazy" /></figure>
+          <figure class="experience-card" aria-hidden="true"><img src="assets/images/alondra_2.jpeg" alt="" loading="lazy" /></figure>
+          <figure class="experience-card" aria-hidden="true"><img src="assets/images/alondra_4.jpeg" alt="" loading="lazy" /></figure>
+          <figure class="experience-card" aria-hidden="true"><img src="assets/images/henry-paz-afh2.jpg" alt="" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="photos">
       <div class="container">
         <div class="section-heading">
@@ -372,6 +428,16 @@
               <a href="https://galleries.vidflow.co/odiicjt7/c8e7951d" target="_blank" rel="noopener noreferrer">Open gallery ↗</a>
             </div>
             <iframe class="photo-collection-frame" src="https://galleries.vidflow.co/odiicjt7/c8e7951d" title="Quinceañera photo collection — Abigahil’s XV" loading="lazy" allowfullscreen></iframe>
+          </article>
+          <article class="photo-collection">
+            <div class="photo-collection-heading">
+              <div>
+                <h3>Henry &amp; Paz</h3>
+                <p>Wedding reception · 48 photos</p>
+              </div>
+              <a href="https://galleries.vidflow.co/fyvav5a3/0defb598" target="_blank" rel="noopener noreferrer">Open gallery ↗</a>
+            </div>
+            <iframe class="photo-collection-frame" src="https://galleries.vidflow.co/fyvav5a3/0defb598" title="Wedding reception photo collection — Henry and Paz" loading="lazy" allowfullscreen></iframe>
           </article>
         </div>
       </div>
