@@ -169,7 +169,7 @@
       from { transform: translate3d(0, 0, 0); }
       to { transform: translate3d(var(--experience-loop-offset), 0, 0); }
     }
-    .experience-set { display: flex; flex: 0 0 auto; gap: 18px; width: max-content; margin: 0; padding-right: 18px; }
+    .experience-set { display: flex; flex: 0 0 auto; gap: 18px; width: max-content; margin: 0; }
     .experience-card { position: relative; display: block; flex: 0 0 clamp(230px, 25vw, 340px); height: clamp(200px, 22vw, 278px); overflow: hidden; border: 1px solid rgba(30,63,100,.12); border-radius: 20px; background: #d9e6f4; box-shadow: 0 16px 36px rgba(31,65,103,.12); }
     .experience-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .experience-set .experience-card:nth-child(3n + 2) img { object-position: center 42%; }
@@ -260,7 +260,7 @@
       .experience-copy h2 { font-size: 2.25rem; }
       .experience-copy h2 span { font-size: 4.15rem; }
       .experience-track { animation-duration: 30s; }
-      .experience-set { gap: 12px; padding-right: 12px; }
+      .experience-set { gap: 12px; }
       .experience-card { flex-basis: 72vw; height: 56vw; max-height: 270px; border-radius: 16px; }
       h1 { max-width: none; font-size: 1.625rem; font-weight: 600; letter-spacing: normal; line-height: 1.25; }
       .hero-copy { font-size: 1rem; }
@@ -352,24 +352,24 @@
       <div class="experience-marquee" aria-label="Wedding, quinceañera, church event, and portrait highlights">
         <div class="experience-track">
           <div class="experience-set">
-            <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="Henry and Paz sharing a wedding-day moment" loading="lazy" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="Quinceañera in a turquoise gown outdoors" loading="lazy" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="Henry and Paz sharing a wedding-day moment" loading="eager" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="Quinceañera in a turquoise gown outdoors" loading="eager" decoding="async" /></figure>
             <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-label="Open Cinematic School Chasing Scene">
-              <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="eager" decoding="async" />
               <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
             </div>
-            <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="Quinceañera portrait in a blue gown" loading="lazy" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="Quinceañera portrait in a blue gown" loading="eager" decoding="async" /></figure>
             <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-label="Open Climbing High Together">
-              <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="eager" decoding="async" />
               <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Climbing High Together</span>
             </div>
             <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="AVjpZeO_EGk" data-video-title="Hidden Beauty" aria-label="Open Hidden Beauty">
-              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="lazy" decoding="async" />
+              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="eager" decoding="async" />
               <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Hidden Beauty</span>
             </div>
-            <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="Young girl smiling in a garden portrait" loading="lazy" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="Young girl holding a rose" loading="lazy" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="Wedding party celebrating with the bride and groom" loading="lazy" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="Young girl smiling in a garden portrait" loading="eager" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="Young girl holding a rose" loading="eager" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="Wedding party celebrating with the bride and groom" loading="eager" decoding="async" /></figure>
           </div>
           <div class="experience-set" aria-hidden="true" inert>
             <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="" loading="eager" decoding="async" /></figure>
