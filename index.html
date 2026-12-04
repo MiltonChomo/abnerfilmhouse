@@ -372,24 +372,24 @@
             <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="Wedding party celebrating with the bride and groom" loading="lazy" decoding="async" /></figure>
           </div>
           <div class="experience-set" aria-hidden="true" inert>
-            <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="" loading="eager" fetchpriority="low" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="" loading="eager" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="" loading="eager" decoding="async" /></figure>
             <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-hidden="true">
-              <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" />
+              <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="eager" decoding="async" />
               <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
             </div>
-            <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="" loading="eager" fetchpriority="low" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="" loading="eager" decoding="async" /></figure>
             <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-hidden="true">
-              <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" />
+              <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="eager" decoding="async" />
               <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Climbing High Together</span>
             </div>
             <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="AVjpZeO_EGk" data-video-title="Hidden Beauty" aria-hidden="true">
-              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" />
+              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="eager" decoding="async" />
               <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Hidden Beauty</span>
             </div>
-            <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="" loading="eager" fetchpriority="low" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="" loading="eager" fetchpriority="low" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="" loading="eager" fetchpriority="low" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="" loading="eager" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="" loading="eager" decoding="async" /></figure>
+            <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="" loading="eager" decoding="async" /></figure>
           </div>
         </div>
       </div>
@@ -541,15 +541,21 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     const experienceTrack = document.querySelector(".experience-track");
-    const experienceSet = experienceTrack && experienceTrack.querySelector(".experience-set");
-    if (experienceTrack && experienceSet) {
+    const experienceSets = experienceTrack ? experienceTrack.querySelectorAll(".experience-set") : [];
+    const experienceSet = experienceSets[0];
+    const experienceNextSet = experienceSets[1];
+    if (experienceTrack && experienceSet && experienceNextSet) {
       const updateExperienceLoopOffset = function () {
-        const setWidth = experienceSet.getBoundingClientRect().width;
-        if (setWidth > 0) experienceTrack.style.setProperty("--experience-loop-offset", "-" + setWidth.toFixed(2) + "px");
+        const firstStart = experienceSet.getBoundingClientRect().left;
+        const nextStart = experienceNextSet.getBoundingClientRect().left;
+        const loopDistance = nextStart - firstStart;
+        if (loopDistance > 0) experienceTrack.style.setProperty("--experience-loop-offset", "-" + loopDistance.toFixed(2) + "px");
       };
       updateExperienceLoopOffset();
       if ("ResizeObserver" in window) {
-        new ResizeObserver(updateExperienceLoopOffset).observe(experienceSet);
+        const experienceLoopResizeObserver = new ResizeObserver(updateExperienceLoopOffset);
+        experienceLoopResizeObserver.observe(experienceSet);
+        experienceLoopResizeObserver.observe(experienceNextSet);
       } else {
         window.addEventListener("resize", updateExperienceLoopOffset, { passive: true });
       }
