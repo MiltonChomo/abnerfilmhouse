@@ -164,8 +164,11 @@
     .experience-copy h2 span { display: block; color: #2f6da9; font-size: clamp(3.8rem, 9vw, 7rem); letter-spacing: -.085em; line-height: .94; }
     .experience-copy > p:last-child { max-width: 620px; margin: 19px auto 0; color: #52647a; font-size: clamp(.98rem, 1.5vw, 1.1rem); line-height: 1.7; }
     .experience-marquee { overflow: hidden; width: 100%; }
-    .experience-track { display: flex; width: max-content; gap: 0; animation: experience-scroll 42s linear infinite; will-change: transform; }
-    @keyframes experience-scroll { to { transform: translate3d(-50%, 0, 0); } }
+    .experience-track { --experience-loop-offset: -50%; display: flex; width: max-content; gap: 0; animation: experience-scroll 42s linear infinite; will-change: transform; }
+    @keyframes experience-scroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(var(--experience-loop-offset), 0, 0); }
+    }
     .experience-set { display: flex; flex: 0 0 auto; gap: 18px; width: max-content; margin: 0; padding-right: 18px; }
     .experience-card { position: relative; display: block; flex: 0 0 clamp(230px, 25vw, 340px); height: clamp(200px, 22vw, 278px); overflow: hidden; border: 1px solid rgba(30,63,100,.12); border-radius: 20px; background: #d9e6f4; box-shadow: 0 16px 36px rgba(31,65,103,.12); }
     .experience-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -537,6 +540,20 @@
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    const experienceTrack = document.querySelector(".experience-track");
+    const experienceSet = experienceTrack && experienceTrack.querySelector(".experience-set");
+    if (experienceTrack && experienceSet) {
+      const updateExperienceLoopOffset = function () {
+        const setWidth = experienceSet.getBoundingClientRect().width;
+        if (setWidth > 0) experienceTrack.style.setProperty("--experience-loop-offset", "-" + setWidth.toFixed(2) + "px");
+      };
+      updateExperienceLoopOffset();
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(updateExperienceLoopOffset).observe(experienceSet);
+      } else {
+        window.addEventListener("resize", updateExperienceLoopOffset, { passive: true });
+      }
+    }
     const featuredVideo = document.getElementById("featured-video");
     const featuredVideoSource = "https://dcdn-global.content.vidflow.co/5019c023/studio/43be12a3/videos/fadcbd46-2ae2c5cd/u/Abigahil_Estrada.ism/v.m3u8";
     const previewStart = 105;
