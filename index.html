@@ -164,7 +164,7 @@
     .experience-copy h2 span { display: block; color: #2f6da9; font-size: clamp(3.8rem, 9vw, 7rem); letter-spacing: -.085em; line-height: .94; }
     .experience-copy > p:last-child { max-width: 620px; margin: 19px auto 0; color: #52647a; font-size: clamp(.98rem, 1.5vw, 1.1rem); line-height: 1.7; }
     .experience-marquee { overflow: hidden; width: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-    .experience-track { display: flex; width: max-content; gap: 0; animation: experience-scroll var(--loop-duration, 26s) linear infinite; will-change: transform; }
+    .experience-track { display: flex; width: max-content; gap: 0; animation: experience-scroll 38s linear infinite; will-change: transform; }
     .experience-marquee:focus-within .experience-track, .experience-marquee.is-paused .experience-track, .experience-marquee.video-open .experience-track { animation-play-state: paused; }
     .experience-set { display: flex; flex: 0 0 auto; gap: 18px; width: max-content; padding-right: 18px; }
     .experience-card { position: relative; display: block; flex: 0 0 clamp(230px, 25vw, 340px); height: clamp(200px, 22vw, 278px); overflow: hidden; border: 1px solid rgba(30,63,100,.12); border-radius: 20px; background: #d9e6f4; box-shadow: 0 16px 36px rgba(31,65,103,.12); }
@@ -175,7 +175,7 @@
     .experience-video-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,12,22,.74), transparent 62%); pointer-events: none; }
     .experience-video-title { position: absolute; z-index: 1; right: 16px; bottom: 15px; left: 16px; font-size: .83rem; font-weight: 650; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
     .experience-video-badge { position: absolute; z-index: 1; top: 13px; left: 14px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.42); border-radius: 999px; background: rgba(7,12,20,.48); font-size: .61rem; font-weight: 700; letter-spacing: .1em; }
-    @keyframes experience-scroll { from { transform: translateX(0); } to { transform: translateX(var(--loop-distance, -1900px)); } }
+    @keyframes experience-scroll { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
     .film-modal { width: min(1000px, calc(100% - 28px)); max-width: none; padding: 0; overflow: visible; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: #05070a; color: #fff; box-shadow: 0 30px 100px rgba(0,0,0,.55); }
     .film-modal::backdrop { background: rgba(4,7,12,.82); backdrop-filter: blur(5px); }
     .film-modal-inner { position: relative; padding: 12px; }
@@ -283,10 +283,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-      .experience-marquee { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: none; mask-image: none; }
-      .experience-marquee::-webkit-scrollbar { display: none; }
-      .experience-track { animation: none !important; }
-      .experience-set[aria-hidden="true"] { display: none; }
+      .experience-track { animation: experience-scroll 38s linear infinite !important; }
     }
   </style>
 </head>
@@ -608,17 +605,7 @@
     }
 
     const experienceMarquee = document.querySelector(".experience-marquee");
-    const experienceTrack = document.querySelector(".experience-track");
-    const experienceSet = document.querySelector(".experience-set");
-    if (experienceMarquee && experienceTrack && experienceSet) {
-      const setLoopSize = function () {
-        const width = experienceSet.getBoundingClientRect().width;
-        experienceTrack.style.setProperty("--loop-distance", (-width) + "px");
-        experienceTrack.style.setProperty("--loop-duration", Math.max(18, width / 76) + "s");
-      };
-      setLoopSize();
-      if ("ResizeObserver" in window) new ResizeObserver(setLoopSize).observe(experienceSet);
-      else window.addEventListener("resize", setLoopSize, { passive: true });
+    if (experienceMarquee) {
       let marqueeVisible = false;
       const setMarqueeVisibility = function () {
         experienceMarquee.classList.toggle("is-paused", !marqueeVisible || document.hidden);
