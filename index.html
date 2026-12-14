@@ -18,17 +18,17 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lato:wght@400;700;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #07090d;
-      --surface: #10141c;
-      --surface-2: #151b25;
+      --bg: #050505;
+      --surface: #101010;
+      --surface-2: #171717;
       --text: #f7f8fb;
       --muted: #a4adbb;
-      --blue: #4c8dff;
-      --blue-light: #89b5ff;
+      --accent: #40b5e5;
+      --accent-light: #9adcf0;
       --line: rgba(232, 238, 248, .12);
       --max: 1180px;
       --radius: 22px;
@@ -49,13 +49,12 @@
     button, input, textarea { font: inherit; }
     .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
     .site-header {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 20;
+      position: static;
       background: rgba(250, 251, 253, .97);
       color: #12151a;
       box-shadow: 0 1px 0 rgba(0, 0, 0, .08);
     }
+    .site-header .container { width: 100%; max-width: none; margin-inline: 0; padding-inline: 20px; }
     .header-inner {
       min-height: 76px;
       display: grid;
@@ -64,7 +63,7 @@
       gap: 24px;
     }
     .brand { display: inline-flex; align-items: center; justify-self: start; }
-    .brand img { display: block; width: 88px; height: 62px; border-radius: 0; object-fit: contain; }
+    .brand img { display: block; width: 210px; height: 36px; border-radius: 0; object-fit: contain; filter: brightness(0); }
     .brand-name { display: none; }
     .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); }
     .nav-links > a:not(.button) { color: #5f6670; font-size: .86rem; font-weight: 600; }
@@ -79,16 +78,25 @@
       padding: 0 21px;
       border: 1px solid transparent;
       border-radius: 999px;
-      background: var(--blue);
+      background: var(--accent);
       color: white;
       font-size: .9rem;
       font-weight: 700;
-      box-shadow: 0 6px 26px rgba(76, 141, 255, .26);
+      box-shadow: 0 6px 22px rgba(64, 181, 229, .18);
       transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
     }
-    .button:hover { background: #347af4; box-shadow: 0 8px 32px rgba(76, 141, 255, .38); transform: translateY(-1px); }
-    .button-secondary { border-color: rgba(255, 255, 255, .26); background: rgba(255,255,255,.035); color: var(--text); box-shadow: none; }
-    .button-secondary:hover { border-color: rgba(255, 255, 255, .55); background: rgba(255,255,255,.09); box-shadow: none; }
+    .button:hover { background: #309fd0; box-shadow: 0 8px 28px rgba(64, 181, 229, .24); transform: translateY(-1px); }
+    .header-cta { border: 1.5px solid #62666b; background: #fff; color: #151515; box-shadow: none; }
+    .header-cta:hover { border-color: #62666b; background: #f7f7f7; color: #151515; box-shadow: none; }
+    .hero-actions > .button:not(.button-secondary) {
+      box-shadow: 0 0 32px rgba(64, 181, 229, .42), 0 0 74px rgba(64, 181, 229, .27), 0 6px 22px rgba(64, 181, 229, .2);
+    }
+    .hero-actions > .button:not(.button-secondary):hover {
+      background: #40b5e5;
+      box-shadow: 0 0 38px rgba(64, 181, 229, .54), 0 0 88px rgba(64, 181, 229, .33), 0 8px 28px rgba(64, 181, 229, .26);
+    }
+    .button-secondary { border: 2px solid rgba(255, 255, 255, .76); background: rgba(255,255,255,.035); color: var(--text); box-shadow: none; }
+    .button-secondary:hover { border-color: rgba(255, 255, 255, .96); background: rgba(255,255,255,.09); box-shadow: none; }
     .mobile-menu { display: none; position: relative; justify-self: end; }
     .mobile-menu summary { list-style: none; cursor: pointer; padding: 9px 13px; border: 1px solid #d9dde4; border-radius: 999px; font-size: .86rem; font-weight: 600; }
     .mobile-menu summary::-webkit-details-marker { display: none; }
@@ -98,16 +106,15 @@
     .hero {
       position: relative;
       overflow: hidden;
-      padding: clamp(78px, 11vw, 130px) 0 clamp(64px, 8vw, 92px);
+      padding: 41px 0 28px;
       text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(46, 91, 164, .28), transparent 46%),
-        linear-gradient(180deg, #080b11 0%, #07090d 100%);
+      background: #050505;
     }
-    .hero-content { position: relative; z-index: 1; max-width: 940px; margin: 0 auto; }
+    .hero-content { position: relative; z-index: 1; left: 50%; width: min(940px, calc(100vw - 48px)); max-width: 940px; margin: 0; transform: translateX(-50%); text-align: center; font-family: "Lato", Inter, sans-serif; }
+    .hero-content > .eyebrow { position: absolute; top: -23px; inset-inline: 0; margin: 0; color: #b8c0c5; text-shadow: none; }
     .eyebrow {
       margin: 0 0 20px;
-      color: var(--blue-light);
+      color: #b8c0c5;
       font-size: .73rem;
       font-weight: 700;
       letter-spacing: .18em;
@@ -115,18 +122,21 @@
       text-transform: uppercase;
     }
     h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Montserrat", Inter, sans-serif; }
+    .hero h1 { font-family: "Lato", Inter, sans-serif; }
+    h1 span { display: block; }
     h1 {
-      max-width: 13ch;
-      margin: 0 auto 22px;
-      font-size: clamp(3.15rem, 7.4vw, 6.3rem);
-      font-weight: 700;
-      letter-spacing: -.065em;
-      line-height: .99;
+      max-width: 766px;
+      margin: 0 auto 23px;
+      font-size: 49.5px;
+      font-weight: 600;
+      letter-spacing: normal;
+      line-height: 1.25;
     }
-    .hero-copy { max-width: 650px; margin: 0 auto 30px; color: #b1bac8; font-size: clamp(1rem, 1.6vw, 1.17rem); line-height: 1.8; }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .hero-copy { max-width: 560px; margin: 0 auto 20px; color: #ababab; font-size: 16px; line-height: 1.5; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; text-transform: uppercase; }
     .hero-note { margin: 24px 0 0; color: #8994a5; font-size: .84rem; }
-    .hero-note a { color: #e3e9f2; text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 4px; }
+    .hero-note a { color: #e3e9f2; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
     .showcase { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
     .showcase-frame {
       position: relative;
@@ -140,100 +150,152 @@
     .showcase-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,8,13,.65), rgba(5,8,13,.02) 72%), linear-gradient(0deg, rgba(5,8,13,.52), transparent 45%); pointer-events: none; }
     .showcase-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
     .showcase-copy { position: absolute; z-index: 1; inset: auto 28px 30px; max-width: 440px; }
-    .showcase-copy .eyebrow { margin-bottom: 9px; color: #b8d2ff; }
+    .showcase-copy .eyebrow { margin-bottom: 9px; color: var(--accent-light); }
     .showcase-copy h2 { margin: 0 0 13px; font-size: clamp(1.7rem, 3.4vw, 2.7rem); letter-spacing: -.045em; line-height: 1.08; }
     .watch-link { display: inline-flex; align-items: center; gap: 10px; color: white; font-size: .9rem; font-weight: 700; }
-    .watch-link:hover { color: #c9dcff; }
+    .watch-link:hover { color: var(--accent-light); }
     .play-icon { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.7); border-radius: 50%; background: rgba(255,255,255,.1); font-size: .76rem; }
     #videos.section { padding-top: 0; }
-    #videos .container { width: min(1092px, calc(100% - 48px)); }
+    #videos .container { width: min(860px, calc(100% - 48px)); }
     .video-feature { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; }
-    .video-frame { overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius); background: #000; aspect-ratio: 1280 / 544; box-shadow: 0 32px 100px rgba(0,0,0,.36); }
-    .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .video-frame { position: relative; width: 100%; height: min(430px, calc(49.45vw - 23.8px)); margin-inline: auto; overflow: hidden; border: 0; border-radius: 0; background: #08090b; box-shadow: none; }
+    .hero-photo-wall { position: absolute; inset: 0; overflow: hidden; background: #08090b; }
+    .hero-photo-card { position: absolute; z-index: 1; top: 50%; left: 50%; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: var(--radius); background: #08090b; box-shadow: 0 32px 100px rgba(0,0,0,.36); opacity: 1; transform: translate(-50%, -50%); }
+    .hero-photo-slide { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; transform: scale(1); }
+    .hero-photo-card.is-hidden { opacity: 0; }
+    .hero-photo-card.is-stashed { visibility: hidden; }
+    .portfolio-showcase-section { padding: clamp(50px, 6vw, 76px) 0; background: #f2f2f0; }
+    .portfolio-showcase { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); }
+    .portfolio-showcase-card { position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 20px; min-width: 0; aspect-ratio: 1.25 / 1; overflow: hidden; padding: clamp(24px, 3.2vw, 42px); border: 0; border-radius: 24px; color: #282522; text-align: center; }
+    .portfolio-showcase-card::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.055' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E") repeat; background-size: 180px 180px; mix-blend-mode: multiply; }
+    .portfolio-showcase-card > * { position: relative; z-index: 1; }
+    .portfolio-showcase-card--photo { background: #eee8df; }
+    .portfolio-showcase-card--video { background: #e8e8e5; }
+    .portfolio-showcase-title { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; font-size: clamp(1.4rem, 2.1vw, 2rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.2; }
+    .portfolio-showcase-title svg { width: 32px; height: 32px; flex: none; stroke: currentColor; stroke-width: 1.5; }
+    .portfolio-photo-wall { position: relative; align-self: center; display: grid; width: min(90%, 430px); aspect-ratio: 1.5 / 1; place-items: center; overflow: visible; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .photo-wall-frame { position: relative; z-index: 1; width: 90%; aspect-ratio: 1.5 / 1; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+    .photo-wall-mat { width: 100%; height: 100%; padding: 0; background: transparent; box-shadow: none; }
+    .portfolio-photo-reel { position: relative; width: 100%; height: 100%; overflow: visible; isolation: isolate; background: transparent; }
+    .portfolio-photo-view-all { position: absolute; z-index: 4; top: 50%; left: 50%; display: grid; width: 48px; height: 48px; place-items: center; border-radius: 0; background: transparent; color: #fff; filter: drop-shadow(0 2px 4px rgba(0,0,0,.65)); transform: translate(-50%, -50%); transition: transform .2s ease; }
+    .portfolio-photo-view-all:hover { background: transparent; box-shadow: none; transform: translate(-50%, -50%) scale(1.06); }
+    .portfolio-photo-view-all:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .portfolio-photo-view-all svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    .portfolio-video-view-all { position: absolute; z-index: 4; top: 50%; left: 59.5%; display: grid; width: 48px; height: 48px; place-items: center; color: #fff; filter: drop-shadow(0 2px 4px rgba(0,0,0,.72)); transform: translate(-50%, -50%); transition: transform .2s ease; }
+    .portfolio-video-view-all:hover { transform: translate(-50%, -50%) scale(1.07); }
+    .portfolio-video-view-all:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    .portfolio-video-view-all svg { width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
+    .portfolio-photo-slide { position: absolute; top: 50%; left: 50%; width: auto; height: auto; max-width: calc(100% - 16px); max-height: calc(100% - 16px); box-sizing: content-box; padding: 8px; object-fit: contain; object-position: center; background: #f2f1ed; box-shadow: 0 16px 30px rgba(24,22,20,.58), 0 6px 12px rgba(24,22,20,.38); transform: translate(-50%, -50%); opacity: 0; transition: opacity .9s ease; }
+    .portfolio-photo-slide.is-visible { opacity: 1; }
+    .portfolio-device-stage { position: relative; align-self: center; width: min(90%, 440px); aspect-ratio: 1730 / 1082; }
+    .portfolio-device-video { position: absolute; display: block; background: #08090a; object-fit: cover; }
+    .portfolio-device-video--ipad { z-index: 1; top: 6.65%; left: 22.60%; width: 73.76%; height: 88.35%; border-radius: 0; }
+    .portfolio-device-video--phone { z-index: 2; top: 26.25%; left: 2.02%; width: 21.79%; height: 73.01%; overflow: hidden; border-radius: 10% / 5%; }
+    .portfolio-device-frame { position: absolute; z-index: 3; inset: 0; display: block; width: 100%; height: 100%; object-fit: fill; filter: drop-shadow(1px 4px 10px rgba(40,38,34,.65)) drop-shadow(3px 10px 30px rgba(40,38,34,.62)); pointer-events: none; }
+    .portfolio-showcase-note { margin: 0; max-width: 36ch; font-size: clamp(.9rem, 1.4vw, 1.1rem); font-weight: 600; line-height: 1.4; }
+    .portfolio-showcase-caption { max-width: 950px; margin: clamp(32px, 4vw, 48px) auto 0; color: #929292; font-size: clamp(1rem, 1.5vw, 1.25rem); font-weight: 500; letter-spacing: -.01em; line-height: 1.5; text-align: center; }
+    @media (max-width: 700px) {
+      .portfolio-showcase { grid-template-columns: 1fr; gap: 16px; }
+      .portfolio-showcase-card { min-height: 350px; aspect-ratio: 1.16 / 1; gap: 16px; padding: 26px 20px; }
+      .portfolio-photo-wall { width: min(90%, 360px); }
+      .portfolio-device-stage { width: min(90%, 380px); }
+    }
     .experience-section {
       overflow: hidden;
       padding: clamp(68px, 9vw, 102px) 0 clamp(66px, 8vw, 90px);
-      border-block: 1px solid #dbe7f5;
-      background: linear-gradient(125deg, #f9fcff 0%, #edf5ff 54%, #f8fbff 100%);
-      color: #13243a;
+      border-block: 1px solid #ececeb;
+      background: #f7f7f5;
+      color: #17191b;
     }
     .experience-inner { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
-    .experience-copy { max-width: 760px; margin: 0 auto 42px; text-align: center; }
-    .experience-copy .eyebrow { margin-bottom: 15px; color: #4778ad; }
-    .experience-copy h2 { margin: 0; color: #13243a; font-size: clamp(2.4rem, 5.5vw, 4.25rem); letter-spacing: -.065em; line-height: .98; }
-    .experience-copy h2 span { display: block; color: #2f6da9; font-size: clamp(3.8rem, 9vw, 7rem); letter-spacing: -.085em; line-height: .94; }
+    .experience-copy { max-width: 760px; margin: 0 auto clamp(82px, 9vw, 120px); text-align: center; }
+    .experience-copy .eyebrow { margin-bottom: 15px; color: #5e686b; }
+    .experience-copy h2 { margin: 0; color: #17191b; font-size: clamp(2.1rem, 3vw, 2.5rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+    .experience-copy h2 span { display: block; color: #17191b; font-size: inherit; letter-spacing: inherit; line-height: inherit; }
+    .experience-copy h2 span + span { margin-top: 8px; font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 400; }
     .experience-copy > p:last-child { max-width: 620px; margin: 19px auto 0; color: #52647a; font-size: clamp(.98rem, 1.5vw, 1.1rem); line-height: 1.7; }
-    .experience-marquee { overflow: hidden; width: 100%; }
-    .experience-track { display: flex; width: max-content; gap: 0; transform: translate3d(0, 0, 0); will-change: transform; }
-    .experience-set { display: flex; flex: 0 0 auto; gap: 18px; width: max-content; margin: 0; padding-right: 18px; }
-    .experience-set-clone { flex: 0 0 auto; }
-    .experience-card { position: relative; display: block; flex: 0 0 clamp(230px, 25vw, 340px); height: clamp(200px, 22vw, 278px); margin: 0; overflow: hidden; border: 1px solid rgba(30,63,100,.12); border-radius: 20px; background: #d9e6f4; box-shadow: 0 16px 36px rgba(31,65,103,.12); }
-    .experience-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .experience-set .experience-card:nth-child(3n + 2) img { object-position: center 42%; }
-    .experience-preview-frame { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-    .experience-video-card { padding: 0; color: #fff; cursor: pointer; text-align: left; }
-    .experience-video-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5,12,22,.74), transparent 62%); pointer-events: none; }
-    .experience-video-title { position: absolute; z-index: 1; right: 16px; bottom: 15px; left: 16px; font-size: .83rem; font-weight: 650; text-shadow: 0 1px 6px rgba(0,0,0,.45); }
-    .experience-video-badge { position: absolute; z-index: 1; top: 13px; left: 14px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.42); border-radius: 999px; background: rgba(7,12,20,.48); font-size: .61rem; font-weight: 700; letter-spacing: .1em; }
-    .film-modal { width: min(1000px, calc(100% - 28px)); max-width: none; padding: 0; overflow: visible; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: #05070a; color: #fff; box-shadow: 0 30px 100px rgba(0,0,0,.55); }
-    .film-modal::backdrop { background: rgba(4,7,12,.82); backdrop-filter: blur(5px); }
-    .film-modal-inner { position: relative; padding: 12px; }
-    .film-modal-frame { overflow: hidden; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
-    .film-modal-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-    .film-modal-close { position: absolute; z-index: 1; top: 20px; right: 20px; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; font-size: 1.2rem; cursor: pointer; }
+    .experience-gallery { --experience-tile: clamp(90px, 11.7vw, 152px); --experience-gap: clamp(22px, 1.9vw, 40px); position: relative; width: min(1200px, calc(100vw - 110px)); height: calc(var(--experience-tile) * 1.35); box-sizing: border-box; margin-inline: auto; overflow: hidden; border-radius: 0 0 clamp(12px, 1.25vw, 18px) clamp(12px, 1.25vw, 18px); background: linear-gradient(to top, #e9e9e7 0%, #f7f7f5 100%); }
+    .experience-gallery-track { position: absolute; top: 0; left: 50%; display: grid; width: max-content; grid-auto-flow: column; grid-template-rows: repeat(2, var(--experience-tile)); grid-auto-columns: var(--experience-tile); gap: var(--experience-gap); transform: translateX(-50%); }
+    .experience-gallery-card { min-width: 0; width: var(--experience-tile); height: var(--experience-tile); margin: 0; overflow: hidden; border: 0; border-radius: clamp(12px, 1vw, 18px); background: #eeefed; box-shadow: 0 15px 30px rgba(24,22,20,.52), 0 5px 12px rgba(24,22,20,.34); }
+    .experience-gallery-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .experience-gallery-track > .experience-gallery-card--portrait,
+    .experience-gallery-track > .experience-gallery-card--double { grid-row: auto; grid-column: auto; }
+    .experience-gallery-track > :nth-child(4n + 3),
+    .experience-gallery-track > :nth-child(4n + 4) { transform: translateY(calc(var(--experience-tile) * .67)); }
+    .experience-gallery-card--contain img { object-fit: cover; object-position: center 38%; }
+    @media (max-width: 1200px) {
+      .experience-gallery { --experience-tile: clamp(90px, 11.7vw, 140px); --experience-gap: clamp(18px, 1.9vw, 28px); height: calc(var(--experience-tile) * 1.35); }
+    }
+    @media (max-width: 980px) {
+      .experience-gallery { --experience-tile: clamp(90px, 11.2vw, 110px); --experience-gap: clamp(16px, 2.2vw, 22px); height: calc(var(--experience-tile) * 1.35); }
+    }
     .photo-collection-grid .photo-collection:nth-child(3) { grid-column: 1 / -1; }
     .section { padding: clamp(76px, 10vw, 112px) 0; }
+    .section.approach-section { padding-block: clamp(42px, 5vw, 64px); }
     .section + .section { border-top: 1px solid var(--line); }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
     .section-heading .eyebrow { margin-bottom: 11px; }
-    h2 { margin-bottom: 0; font-size: clamp(2.1rem, 4.4vw, 3.45rem); font-weight: 650; letter-spacing: -.055em; line-height: 1.07; }
+    h2 { margin-bottom: 0; font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.07; }
     .section-intro { max-width: 450px; margin-bottom: 3px; color: var(--muted); }
     .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
     .service-card { min-height: 218px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012) 60%), var(--surface); }
-    .service-number { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 26px; border: 1px solid rgba(104,157,255,.34); border-radius: 12px; background: rgba(76,141,255,.1); color: #9fc1ff; font-size: .78rem; font-weight: 700; }
+    .service-number { display: inline-grid; place-items: center; width: 40px; height: 40px; margin-bottom: 26px; border: 1px solid rgba(255,255,255,.2); border-radius: 12px; background: rgba(255,255,255,.055); color: #d4dadd; font-size: .78rem; font-weight: 700; }
     .service-card h3 { margin: 0 0 10px; font-size: 1.32rem; letter-spacing: -.03em; }
     .service-card p { max-width: 32ch; margin: 0; color: var(--muted); font-size: .9rem; }
+    .approach-section { position: relative; isolation: isolate; background: #000 url("assets/images/about-texture-film-grain.png") left bottom / cover no-repeat; }
+    .approach-section > .container { position: relative; z-index: 1; }
     .approach {
       display: grid;
       grid-template-columns: .88fr 1.12fr;
       align-items: center;
-      gap: clamp(34px, 7vw, 92px);
-      padding: clamp(30px, 5vw, 60px);
+      gap: clamp(28px, 5vw, 64px);
+      padding: 34px clamp(30px, 5vw, 60px);
       border: 1px solid var(--line);
-      border-radius: 28px;
-      background: linear-gradient(125deg, rgba(38,67,113,.26), rgba(16,20,28,.92) 52%);
+      border-radius: 22px;
+      background: #000;
     }
     .approach h2 { max-width: 11ch; }
+    .approach-brand { display: grid; justify-items: start; gap: 10px; }
+    .approach-logo-art { position: relative; display: block; width: min(100%, 270px); aspect-ratio: 1; }
+    .approach-logo { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; }
+    .approach-logo-date-mask { position: absolute; z-index: 1; top: 27.7%; height: 3.7%; background: #000; }
+    .approach-logo-date-mask--left { left: 22.5%; width: 16%; }
+    .approach-logo-date-mask--right { left: 59.5%; width: 15.5%; }
     .approach-copy p { color: var(--muted); }
     .approach-points { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px 18px; margin: 22px 0 0; padding: 0; list-style: none; }
     .approach-points li { display: flex; align-items: center; gap: 10px; color: #e4e9f1; font-size: .88rem; }
-    .approach-points li::before { content: "✓"; color: #8eb7ff; font-weight: 700; }
+    .approach-points li::before { content: "✓"; color: var(--accent-light); font-weight: 700; }
     .photo-collection-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
     .photo-collection { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
     .photo-collection-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 19px 22px; }
     .photo-collection-heading h3 { margin: 0 0 3px; font-size: 1.08rem; letter-spacing: -.025em; }
     .photo-collection-heading p { margin: 0; color: var(--muted); font-size: .8rem; }
-    .photo-collection-heading a { flex: 0 0 auto; color: #c9dcff; font-size: .8rem; font-weight: 650; }
+    .photo-collection-heading a { flex: 0 0 auto; color: var(--accent-light); font-size: .8rem; font-weight: 650; }
     .photo-collection-frame { display: block; width: 100%; height: 520px; border: 0; background: #f5f3ee; }
-    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
-    .contact-card { padding: clamp(24px,4vw,36px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    .contact-card h3 { margin-bottom: 9px; font-size: 1.4rem; }
-    .contact-card > p { color: var(--muted); }
-    .contact-form { display: grid; gap: 12px; margin-top: 22px; }
-    .contact-form input, .contact-form textarea { width: 100%; padding: 14px 15px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: #0b0e14; color: var(--text); }
-    .contact-form input::placeholder, .contact-form textarea::placeholder { color: #7f8998; }
-    .contact-form input:focus, .contact-form textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(76,141,255,.14); }
-    .contact-form textarea { min-height: 128px; resize: vertical; }
-    .contact-form .button { justify-self: start; border: 0; cursor: pointer; }
-    .contact-details { display: grid; align-content: start; gap: 14px; }
-    .contact-details a { color: #e8eef8; text-decoration: underline; text-decoration-color: rgba(111,164,255,.65); text-underline-offset: 4px; }
-    .contact-details p { margin: 0 0 12px; color: var(--muted); }
-    .contact-details p:last-child { margin-bottom: 0; }
-    .site-footer { padding: 27px 0; border-top: 1px solid var(--line); color: #8f99a8; font-size: .82rem; }
+    .contact-section { padding: 52px 0 0; background: #292929; color: #f5f5f5; }
+    .contact-brand-row { padding-bottom: clamp(48px, 7vw, 78px); }
+    .contact-brand-block { max-width: 560px; margin: 0; }
+    .contact-brand { display: block; width: min(100%, 230px); }
+    .contact-brand img { width: 100%; height: auto; filter: brightness(0) invert(1); }
+    .contact-mission { max-width: 58ch; margin: 12px 0 0; color: #b1b1b1; font-size: clamp(.9rem, 1.15vw, 1rem); line-height: 1.75; }
+    .contact-links { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 32px 0 42px; border-top: 1px solid rgba(255,255,255,.12); }
+    .contact-links h2 { margin: 0 0 16px; font-size: 1.05rem; font-weight: 500; letter-spacing: 0; }
+    .contact-methods { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    .contact-methods a { color: #aaa; transition: color .2s ease; }
+    .contact-methods a:hover, .contact-socials a:hover { color: #fff; }
+    .contact-services-list { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; padding: 0; color: #aaa; list-style: none; }
+    .contact-socials { display: grid; grid-column: 2; align-content: start; justify-items: start; }
+    .contact-social-list { display: flex; gap: 14px; }
+    .contact-social-list a, .contact-social-list .social-link-pending { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #555; color: #d7d7d7; transition: background .2s ease, color .2s ease, transform .2s ease; }
+    .contact-social-list a:hover { background: #707070; color: #fff; transform: translateY(-2px); }
+    .contact-social-list svg { width: 20px; height: 20px; fill: currentColor; }
+    .contact-social-list .social-link-pending { opacity: .68; }
+    .contact-social-list .icon-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .site-footer { padding: 22px 0; border-top: 1px solid rgba(255,255,255,.12); background: #292929; color: #999; font-size: .82rem; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
     .footer-inner p { margin: 0; }
-    .footer-top { color: #b7d0ff; }
-    :focus-visible { outline: 2px solid #9ec1ff; outline-offset: 4px; }
+    .footer-top { color: #bdbdbd; }
+    :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
     @media (max-width: 850px) {
       .header-inner { grid-template-columns: 1fr auto; }
       .nav-links { display: none; }
@@ -246,26 +308,33 @@
       .container { width: min(var(--max), calc(100% - 36px)); }
       .header-inner { min-height: 68px; grid-template-columns: 1fr auto 1fr; position: relative; }
       .brand { grid-column: 1; justify-self: start; }
-      .brand img { position: absolute; top: 50%; left: 50%; width: 84px; height: 60px; transform: translate(-50%, -50%); }
-      .brand-name { display: block; font-size: .69rem; font-weight: 700; letter-spacing: .1em; line-height: 1.1; }
-      .brand-name span { display: block; margin-top: 4px; font-size: .55rem; font-weight: 600; letter-spacing: .18em; }
+      .brand img { position: absolute; top: 50%; left: 50%; width: min(210px, calc(100vw - 112px)); height: 34px; transform: translate(-50%, -50%); }
       .brand::before, .brand::after { content: none; }
       .mobile-menu { grid-column: 3; }
-      .hero { padding: 74px 0 58px; }
+      .hero { padding: 48px 0 24px; }
+      .hero-content { left: 50%; width: calc(100vw - 36px); margin: 0; transform: translateX(-50%); }
+      .hero-content > .eyebrow { top: -30px; }
       .experience-inner { width: min(1240px, calc(100% - 24px)); }
-      .experience-copy { margin-bottom: 30px; padding-inline: 10px; }
-      .experience-copy h2 { font-size: 2.25rem; }
-      .experience-copy h2 span { font-size: 4.15rem; }
-      .experience-set { gap: 12px; padding-right: 12px; }
-      .experience-card { flex-basis: 72vw; height: 56vw; max-height: 270px; border-radius: 16px; }
-      h1 { max-width: none; font-size: 1.625rem; font-weight: 600; letter-spacing: normal; line-height: 1.25; }
-      .hero-copy { font-size: 1rem; }
+      .experience-copy { margin-bottom: 26px; padding-inline: 12px; }
+      .experience-copy h2 { font-size: 28px; line-height: 1.25; }
+      .experience-copy h2 span { font-size: inherit; }
+      .experience-copy h2 span + span { margin-top: 10px; font-size: clamp(1.1rem, 4.8vw, 1.35rem); line-height: 1.35; }
+      .experience-gallery { width: min(480px, calc(100vw - 36px)); height: auto; padding: 12px; border-radius: 16px; }
+      .experience-gallery-track { position: relative; top: auto; left: auto; width: 100%; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-columns: auto; gap: 10px; transform: none; }
+      .experience-gallery-track > :nth-child(4n + 3),
+      .experience-gallery-track > :nth-child(4n + 4) { transform: none; }
+      .experience-gallery-track > :nth-child(n + 6) { display: none; }
+      .experience-gallery-track > :nth-child(9) { display: block; }
+      .experience-gallery-card { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; }
+      h1 { max-width: 100%; margin-bottom: 28px; font-size: 28px; font-weight: 600; letter-spacing: normal; line-height: 1.25; }
+      .hero-copy { max-width: 100%; margin-bottom: 24px; font-size: 16px; }
       .showcase { grid-template-columns: 1fr; }
       .showcase-frame { min-height: 330px; }
-      #videos .container { width: min(1092px, calc(100% - 32px)); }
+      #videos .container { width: min(860px, calc(85% - 32px)); }
       .video-feature { padding: 0; }
       .showcase-frame img { object-position: 47% center; }
       .showcase-frame::after { background: linear-gradient(0deg, rgba(5,8,13,.78), transparent 78%); }
+      .video-frame { height: calc(57vw - 18.2px); }
       .showcase-copy { inset: auto 20px 22px; }
       .section-heading { display: block; }
       .section-intro { margin-top: 14px; }
@@ -274,10 +343,17 @@
       .service-number { margin-bottom: 18px; }
       .photo-collection-frame { height: 500px; }
       .photo-collection-heading { align-items: flex-start; padding: 17px 18px; }
-      .approach { grid-template-columns: 1fr; padding: 28px 23px; }
+      .section.approach-section { padding-block: 36px; }
+      .approach { grid-template-columns: 1fr; row-gap: 22px; padding: 24px 20px; }
       .approach h2 { max-width: 13ch; }
+      .approach-logo-art { width: min(100%, 220px); }
       .approach-points { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
+      .contact-brand-block { margin: 0; }
+      .contact-brand { width: min(72vw, 260px); }
+      .contact-links { grid-template-columns: 1fr; gap: 28px; }
+      .contact-methods { flex-direction: column; gap: 8px; }
+      .contact-services-list { grid-template-columns: 1fr; }
+      .contact-socials { grid-column: 1; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -289,24 +365,21 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Abner Filmhouse home">
-        <img src="assets/images/abner-filmhouse-logo.png" alt="" />
-        <span class="brand-name">ABNER</span>
+        <img src="assets/images/abner-filmhouse-header-logo.png" alt="Abner Filmhouse" />
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#videos">Videos</a>
+        <a href="videos.html">Videos</a>
         <a href="#experience">Experience</a>
-        <a href="#photos">Photos</a>
-        <a href="#services">Services</a>
+        <a href="photos.html">Photos</a>
       </nav>
-      <a class="button header-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      <a class="button header-cta" href="#contact">Contact</a>
       <details class="mobile-menu">
         <summary>Menu</summary>
         <nav class="mobile-nav" aria-label="Mobile navigation">
-          <a href="#videos">Videos</a>
+                <a href="videos.html">Videos</a>
           <a href="#experience">Experience</a>
-          <a href="#photos">Photos</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
+          <a href="photos.html">Photos</a>
+            <a href="#contact">Contact</a>
         </nav>
       </details>
     </div>
@@ -315,173 +388,128 @@
   <main>
     <section class="hero" id="top">
       <div class="container hero-content">
-        <p class="eyebrow">Weddings · Quinceañeras · Church Events</p>
-        <h1>Meaningful moments in film and photos</h1>
-        <p class="hero-copy">Cinematic films and photography bring you back to the people, the feeling, and every moment worth reliving.</p>
+        <p class="eyebrow">Photography · Videography</p>
+        <h1><span>What matters is the story</span><span>and what it says about</span><span>you.</span></h1>
+        <p class="hero-copy">Every event and project is different. I focus on the people and details that matter to you.</p>
         <div class="hero-actions">
-          <a class="button" href="#photos">Explore my work <span aria-hidden="true">↗</span></a>
-          <a class="button button-secondary" href="#videos">Watch the video</a>
+          <a class="button" href="photos.html">Explore</a>
+          <a class="button button-secondary" href="#about">About</a>
         </div>
-        <p class="hero-note">Serving churches and celebrations in English and Spanish. <a href="#photos">Browse photo galleries</a></p>
       </div>
     </section>
 
-    <section class="section" id="videos">
+    <section class="section" id="videos" aria-label="Abner Filmhouse photography highlights">
       <div class="container">
-        <article class="video-feature" aria-label="Abner Filmhouse video preview">
-          <div class="video-frame">
-            <video id="featured-video" controls autoplay muted playsinline preload="none" aria-label="Abner Filmhouse video preview" poster="assets/images/abigahil-quince.webp">
-              <source src="https://dcdn-global.content.vidflow.co/5019c023/studio/43be12a3/videos/fadcbd46-2ae2c5cd/u/Abigahil_Estrada.ism/v.m3u8" type="application/vnd.apple.mpegurl" />
-              Your browser does not support this video.
-            </video>
+        <div class="video-frame">
+          <div class="hero-photo-wall" id="hero-photo-wall" role="img" aria-label="A rotating selection of wedding photographs featuring the couple and their ceremony">
+            <div class="hero-photo-card">
+              <img class="hero-photo-slide" src="assets/images/vidflow/wedding-Henry_Paz_AFH19.jpg" alt="" aria-hidden="true" decoding="async" />
+            </div>
           </div>
-        </article>
+        </div>
+        <div id="hero-photo-library" hidden aria-hidden="true">
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH19.jpg" width="960" height="640" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH20.jpg" width="960" height="640" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH21.jpg" width="960" height="540" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH22.jpg" width="960" height="640" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH23.jpg" width="960" height="640" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH24.jpg" width="960" height="720" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH25.jpg" width="960" height="600" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH26.jpg" width="960" height="640" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH27.jpg" width="960" height="640" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH28.jpg" width="960" height="960" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH29.jpg" width="960" height="960" alt="" />
+          <img src="assets/images/vidflow/wedding-Henry_Paz_AFH30.jpg" width="960" height="960" alt="" />
+        </div>
       </div>
     </section>
 
     <section class="experience-section" id="experience" aria-labelledby="experience-heading">
       <div class="experience-copy">
-        <p class="eyebrow">Experience</p>
-        <h2 id="experience-heading"><span>50,000+</span> photos captured</h2>
-        <p>Countless hours capturing weddings, quinceañeras, church events, and life’s biggest celebrations in film and photography.</p>
+        <h2 id="experience-heading"><span>Captured with care and a commitment to quality.</span><span>Moments to look back on.</span></h2>
       </div>
-      <div class="experience-marquee" aria-label="Wedding, quinceañera, church event, and portrait highlights">
-        <div class="experience-track">
-          <div class="experience-set">
-            <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="Henry and Paz sharing a wedding-day moment" loading="eager" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="Quinceañera in a turquoise gown outdoors" loading="eager" decoding="async" /></figure>
-            <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-label="Open Cinematic School Chasing Scene">
-              <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="eager" decoding="async" />
-              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
-            </div>
-            <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="Quinceañera portrait in a blue gown" loading="eager" decoding="async" /></figure>
-            <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-label="Open Climbing High Together">
-              <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="eager" decoding="async" />
-              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Climbing High Together</span>
-            </div>
-            <div class="experience-card experience-video-card" role="button" tabindex="0" data-video-id="AVjpZeO_EGk" data-video-title="Hidden Beauty" aria-label="Open Hidden Beauty">
-              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="eager" decoding="async" />
-              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Hidden Beauty</span>
-            </div>
-            <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="Young girl smiling in a garden portrait" loading="eager" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="Young girl holding a rose" loading="eager" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="Wedding party celebrating with the bride and groom" loading="eager" decoding="async" /></figure>
-          </div>
-          <div class="experience-set experience-set-clone">
-            <figure class="experience-card"><img src="assets/images/henry-paz-wedding.webp" alt="" loading="eager" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/ashley-afh2026.jpg" alt="" loading="eager" decoding="async" /></figure>
-            <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="9ulczDEUFwA" data-video-title="Cinematic School Chasing Scene" aria-hidden="true">
-              <img src="https://i.ytimg.com/vi/9ulczDEUFwA/hqdefault.jpg" alt="" loading="eager" decoding="async" />
-              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Cinematic School Chasing Scene</span>
-            </div>
-            <figure class="experience-card"><img src="assets/images/abigahil-quince.webp" alt="" loading="eager" decoding="async" /></figure>
-            <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="ZdtPS41PGQ0" data-video-title="Climbing High Together" aria-hidden="true">
-              <img src="https://i.ytimg.com/vi/ZdtPS41PGQ0/hqdefault.jpg" alt="" loading="eager" decoding="async" />
-              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Climbing High Together</span>
-            </div>
-            <div class="experience-card experience-video-card" role="button" tabindex="-1" data-video-id="AVjpZeO_EGk" data-video-title="Hidden Beauty" aria-hidden="true">
-              <img src="https://i.ytimg.com/vi/AVjpZeO_EGk/hqdefault.jpg" alt="" loading="eager" decoding="async" />
-              <span class="experience-video-badge" aria-hidden="true">FILM</span><span class="experience-video-title">Hidden Beauty</span>
-            </div>
-            <figure class="experience-card"><img src="assets/images/alondra_2.jpeg" alt="" loading="eager" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/alondra_4.jpeg" alt="" loading="eager" decoding="async" /></figure>
-            <figure class="experience-card"><img src="assets/images/henry-paz-afh2.jpg" alt="" loading="eager" decoding="async" /></figure>
-          </div>
+      <div class="experience-gallery" aria-label="Selected quinceañera photographs of Abigahil and Ashley">
+        <div class="experience-gallery-track">
+          <figure class="experience-gallery-card experience-gallery-card--double experience-gallery-card--contain"><img src="assets/images/ashley-quince-afh2026.jpg" alt="Ashley in her turquoise quinceañera gown outdoors" width="5302" height="3535" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada105.jpg" alt="Abigahil celebrating her quinceañera in a dark green gown" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada107.jpg" alt="Abigahil with flowers during her quinceañera" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada111.jpg" alt="Abigahil celebrating with her quinceañera court" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada102.jpg" alt="Abigahil enjoying a moment at her quinceañera" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada113.jpg" alt="Abigahil surrounded by her quinceañera court" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada105.jpg" alt="Abigahil celebrating her quinceañera in a dark green gown" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada107.jpg" alt="Abigahil with flowers during her quinceañera" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card experience-gallery-card--double experience-gallery-card--contain"><img src="assets/images/ashley-quince-afh2026-4.jpg" alt="Ashley in her turquoise quinceañera gown and crown outdoors" width="3890" height="2593" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada102.jpg" alt="Abigahil enjoying a moment at her quinceañera" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada113.jpg" alt="Abigahil surrounded by her quinceañera court" width="960" height="720" loading="lazy" decoding="async" /></figure>
+          <figure class="experience-gallery-card"><img src="assets/images/abigahil-quince.webp" alt="Abigahil in her quinceañera portrait" width="960" height="720" loading="lazy" decoding="async" /></figure>
         </div>
       </div>
     </section>
 
-    <dialog class="film-modal" id="film-modal" aria-label="Film preview">
-      <div class="film-modal-inner">
-        <button class="film-modal-close" type="button" aria-label="Close video">×</button>
-        <div class="film-modal-frame" id="film-modal-player"></div>
-      </div>
-    </dialog>
-
-    <section class="section" id="photos">
+    <section class="portfolio-showcase-section" id="portfolio-media" aria-label="Photography and videography portfolio">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Photography</p>
-            <h2>Photo galleries</h2>
-          </div>
-          <p class="section-intro">A few favorite moments from celebrations with family and friends.</p>
+        <div class="portfolio-showcase">
+          <article class="portfolio-showcase-card portfolio-showcase-card--photo">
+            <h2 class="portfolio-showcase-title">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3A1.5 1.5 0 0 1 21.5 9v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><circle cx="12" cy="13" r="3.6"/></svg>
+              Photography
+            </h2>
+            <div class="portfolio-photo-wall" aria-label="Photograph displayed in a wall frame">
+              <div class="photo-wall-frame">
+                <div class="photo-wall-mat">
+                  <div class="portfolio-photo-reel" aria-label="Rotating portraits of a girl in a red dress">
+                    <a class="portfolio-photo-view-all" href="photos.html" aria-label="View all photo galleries" title="View all photo galleries">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7.5h3l1.6-2.2h5.8l1.6 2.2h3A1.5 1.5 0 0 1 21 9v9.2a1.3 1.3 0 0 1-1.3 1.3H4.3A1.3 1.3 0 0 1 3 18.2V9a1.5 1.5 0 0 1 1.5-1.5Z"/><circle cx="12" cy="13.1" r="3.5"/></svg>
+                    </a>
+                    <img class="portfolio-photo-slide is-visible" src="assets/images/vidflow/andrea-melgar-red-dress-full.jpg" alt="Girl in a red dress holding her crown" width="1200" height="1800" />
+                    <img class="portfolio-photo-slide" src="assets/images/vidflow/andrea-melgar-crown-portrait.jpg" alt="Girl in a red dress wearing her crown" width="1200" height="1800" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="portfolio-showcase-note">Weddings · Quinceañeras · Celebrations</p>
+          </article>
+          <article class="portfolio-showcase-card portfolio-showcase-card--video">
+            <h2 class="portfolio-showcase-title">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+              Videography
+            </h2>
+            <div class="portfolio-device-stage" aria-label="Videography preview playing on an iPad and phone">
+              <video id="portfolio-video" class="portfolio-device-video portfolio-device-video--ipad" autoplay muted playsinline preload="none" aria-label="Abner Filmhouse quinceañera film preview on iPad" poster="assets/images/abigahil-quince.webp">
+                Your browser does not support this video.
+              </video>
+              <video id="portfolio-phone-video" class="portfolio-device-video portfolio-device-video--phone" autoplay muted playsinline preload="none" aria-label="Abner Filmhouse quinceañera film preview on phone" poster="assets/images/abigahil-quince.webp">
+                Your browser does not support this video.
+              </video>
+              <img class="portfolio-device-frame" src="assets/images/ipad-phone-frame.png" alt="" aria-hidden="true" />
+              <a class="portfolio-video-view-all" href="videos.html" aria-label="View all Abner Filmhouse videos" title="View videos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg>
+              </a>
+            </div>
+            <p class="portfolio-showcase-note">Films for weddings, quinceañeras, and events</p>
+          </article>
         </div>
-        <div class="photo-collection-grid" aria-label="Photo collections from weddings and quinceañeras">
-          <article class="photo-collection">
-            <div class="photo-collection-heading">
-              <div>
-                <h3>Henry &amp; Paz</h3>
-                <p>Wedding · 19 favorite moments</p>
-              </div>
-              <a href="https://galleries.vidflow.co/fyvav5a3/f7a6a16c" target="_blank" rel="noopener noreferrer">Open gallery ↗</a>
-            </div>
-            <iframe class="photo-collection-frame" src="https://galleries.vidflow.co/fyvav5a3/f7a6a16c" title="Wedding photo collection — Henry and Paz" loading="lazy" allowfullscreen></iframe>
-          </article>
-          <article class="photo-collection">
-            <div class="photo-collection-heading">
-              <div>
-                <h3>Abigahil’s XV</h3>
-                <p>Quinceañera · Favorite moments</p>
-              </div>
-              <a href="https://galleries.vidflow.co/odiicjt7/c8e7951d" target="_blank" rel="noopener noreferrer">Open gallery ↗</a>
-            </div>
-            <iframe class="photo-collection-frame" src="https://galleries.vidflow.co/odiicjt7/c8e7951d" title="Quinceañera photo collection — Abigahil’s XV" loading="lazy" allowfullscreen></iframe>
-          </article>
-          <article class="photo-collection">
-            <div class="photo-collection-heading">
-              <div>
-                <h3>Henry &amp; Paz</h3>
-                <p>Wedding reception · 48 photos</p>
-              </div>
-              <a href="https://galleries.vidflow.co/fyvav5a3/0defb598" target="_blank" rel="noopener noreferrer">Open gallery ↗</a>
-            </div>
-            <iframe class="photo-collection-frame" src="https://galleries.vidflow.co/fyvav5a3/0defb598" title="Wedding reception photo collection — Henry and Paz" loading="lazy" allowfullscreen></iframe>
-          </article>
-        </div>
+        <p class="portfolio-showcase-caption">Let me help you capture your story, so you can look back on it with joy.</p>
       </div>
     </section>
 
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Made for your moment</p>
-            <h2>Films for every kind of celebration.</h2>
-          </div>
-          <p class="section-intro">Thoughtful coverage and a personal approach, from the first detail to the final edit.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <span class="service-number">01</span>
-            <h3>Weddings</h3>
-            <p>Relive the emotion, the vows, and the moments shared with the people you love.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-number">02</span>
-            <h3>Quinceañeras</h3>
-            <p>Celebrate this milestone with a film that captures the family, traditions, and joy.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-number">03</span>
-            <h3>Events &amp; music</h3>
-            <p>Bring performances, birthdays, church events, and creative projects to the screen.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
-    <section class="section">
+
+    <section class="section approach-section" id="about">
       <div class="container">
         <div class="approach">
-          <div>
-            <p class="eyebrow">The Abner Filmhouse approach</p>
-            <h2>Made to feel like your day.</h2>
+          <div class="approach-brand">
+            <p class="eyebrow">About the filmmaker</p>
+            <div class="approach-logo-art" role="img" aria-label="Abner Filmhouse logo">
+              <img class="approach-logo" src="assets/images/abner-filmhouse-about.jpeg" alt="" />
+              <span class="approach-logo-date-mask approach-logo-date-mask--left" aria-hidden="true"></span>
+              <span class="approach-logo-date-mask approach-logo-date-mask--right" aria-hidden="true"></span>
+            </div>
           </div>
           <div class="approach-copy">
-            <p>Every celebration has its own rhythm. I focus on genuine moments and clear storytelling to create a film that feels personal to you.</p>
+            <p>I’m Abner, the photographer and filmmaker behind Abner Filmhouse. For five years, I’ve created meaningful films for weddings, quinceañeras, church gatherings, and other celebrations. I also photograph these moments, focusing on the people and details that make each event personal. I work in English and Spanish and shape each project around what matters to you.</p>
             <ul class="approach-points">
-              <li>6+ years creating meaningful films</li>
+              <li>5 years creating meaningful films</li>
               <li>Service in English &amp; Spanish</li>
               <li>Serving churches, weddings, and quinceañeras</li>
               <li>Coverage shaped around your event</li>
@@ -491,36 +519,45 @@
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Start a conversation</p>
-            <h2>Tell me what you're planning.</h2>
+        <div class="contact-brand-row">
+          <div class="contact-brand-block">
+            <a class="contact-brand" href="#top" aria-label="Abner Filmhouse home">
+              <img src="assets/images/abner-filmhouse-logo.png" alt="Abner Filmhouse" />
+            </a>
+            <p class="contact-mission">With five years’ experience, my mission is to serve families with quality and creativity, capturing weddings, quinceañeras, church events, and celebrations bilingually.</p>
           </div>
-          <p class="section-intro">Share your event date, city, and the coverage you have in mind. I’ll be glad to help.</p>
         </div>
-        <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Request a quote</h3>
-            <p>Send a few details and continue by email.</p>
-            <form class="contact-form" id="quote-form">
-              <input name="name" placeholder="Your name" autocomplete="name" required />
-              <input name="email" type="email" placeholder="Email address" autocomplete="email" required />
-              <textarea name="message" placeholder="Tell me about your event..." required></textarea>
-              <button class="button" type="submit">Continue by email <span aria-hidden="true">↗</span></button>
-            </form>
+        <div class="contact-links">
+          <div class="contact-services">
+            <h2>Services</h2>
+            <ul class="contact-services-list">
+              <li>Weddings</li>
+              <li>Quinceañeras</li>
+              <li>Church events</li>
+              <li>Celebrations</li>
+            </ul>
           </div>
-          <div class="contact-details">
-            <div class="contact-card">
-              <h3>Get in touch</h3>
-              <p>Instagram: <a href="https://instagram.com/abnerfilmhouse" target="_blank" rel="noopener noreferrer">@abnerfilmhouse</a></p>
-              <p>Email: <a href="mailto:abnerfilmhouse@gmail.com">abnerfilmhouse@gmail.com</a></p>
-              <p>Phone: <a href="tel:+19252762331">+1 (925) 276-2331</a></p>
+          <div class="contact-methods-wrap">
+            <h2>Contact</h2>
+            <div class="contact-methods">
+              <a href="mailto:abnerfilmhouse@gmail.com">abnerfilmhouse@gmail.com</a>
+              <a href="tel:+19252762331">+1 (925) 276-2331</a>
             </div>
-            <div class="contact-card">
-              <h3>Other projects</h3>
-              <p>For collaborations and other creative work, get in touch and we can talk about your idea.</p>
+          </div>
+          <div class="contact-socials">
+            <h2>Follow</h2>
+            <div class="contact-social-list" aria-label="Social media">
+              <a href="https://instagram.com/abnerfilmhouse" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect class="icon-stroke" x="3" y="3" width="18" height="18" rx="5"/><circle class="icon-stroke" cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>
+              </a>
+              <a href="https://www.facebook.com/Abnerfilmhouse" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.1h2.4l.4-2.8h-2.8V9.3c0-.8.3-1.4 1.5-1.4h1.5V5.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v1.8H7.7v2.8h2.6V21z"/></svg>
+              </a>
+              <a href="https://youtube.com/@abnerfilmhouse?si=yOvqJIYlzfGrOBXQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.7V8.3l6.3 3.7z" transform="translate(0 1) scale(.96)"/></svg>
+              </a>
             </div>
           </div>
         </div>
@@ -536,75 +573,59 @@
   </footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-    const experienceTrack = document.querySelector(".experience-track");
-    const experienceSet = experienceTrack && experienceTrack.querySelector(".experience-set");
-    if (experienceTrack && experienceSet) {
-      const copiesToKeep = 4;
-      const prepareExperienceClone = function (clone) {
-        clone.classList.add("experience-set-clone");
-        clone.setAttribute("aria-hidden", "true");
-        clone.querySelectorAll(".experience-video-card").forEach(function (card) {
-          card.setAttribute("aria-hidden", "true");
-          card.setAttribute("tabindex", "-1");
-        });
-        clone.querySelectorAll("img").forEach(function (image) { image.setAttribute("alt", ""); });
+    const photoReel = document.querySelector(".portfolio-photo-reel");
+    const photoSlides = Array.from(photoReel.querySelectorAll(".portfolio-photo-slide"));
+    const photoSequence = [
+      { src: "assets/images/vidflow/andrea-melgar-red-dress-full.jpg", alt: "Girl in a red dress holding her crown" },
+      { src: "assets/images/vidflow/andrea-melgar-crown-portrait.jpg", alt: "Girl in a red dress wearing her crown" },
+      { src: "assets/images/vidflow/andrea-melgar-red-dress-swan.jpg", alt: "Girl in a red dress and crown beside a swan decoration" }
+    ];
+    let activePhotoIndex = 0;
+    let activePhotoLayer = photoSlides[0];
+    let photoInterval = null;
+    function advancePhotoReel() {
+      const nextPhotoIndex = (activePhotoIndex + 1) % photoSequence.length;
+      const nextLayer = activePhotoLayer === photoSlides[0] ? photoSlides[1] : photoSlides[0];
+      const nextPhoto = photoSequence[nextPhotoIndex];
+      const showNextPhoto = function () {
+        activePhotoLayer.classList.remove("is-visible");
+        nextLayer.classList.add("is-visible");
+        activePhotoLayer = nextLayer;
+        activePhotoIndex = nextPhotoIndex;
       };
-      let experienceSets = Array.from(experienceTrack.querySelectorAll(".experience-set"));
-      while (experienceSets.length < copiesToKeep) {
-        const clone = experienceSet.cloneNode(true);
-        experienceTrack.appendChild(clone);
-        experienceSets.push(clone);
+      nextLayer.alt = nextPhoto.alt;
+      if (nextLayer.getAttribute("src") === nextPhoto.src && nextLayer.complete) {
+        showNextPhoto();
+      } else {
+        nextLayer.onload = showNextPhoto;
+        nextLayer.src = nextPhoto.src;
       }
-      experienceSets.slice(1).forEach(prepareExperienceClone);
-
-      let loopDistance = 0;
-      let loopOffset = 0;
-      let lastFrame = 0;
-      const loopSpeed = 75;
-      const measureExperienceLoop = function () {
-        const firstLeft = experienceSets[0].getBoundingClientRect().left;
-        const nextLeft = experienceSets[1].getBoundingClientRect().left;
-        loopDistance = nextLeft - firstLeft;
-        if (loopDistance > 0) {
-          loopOffset %= loopDistance;
-          experienceTrack.style.transform = "translate3d(" + (-loopOffset) + "px, 0, 0)";
-        }
-      };
-      const moveExperienceLoop = function (timestamp) {
-        if (lastFrame) loopOffset += loopSpeed * Math.min((timestamp - lastFrame) / 1000, 0.05);
-        lastFrame = timestamp;
-        if (loopDistance > 0) {
-          loopOffset %= loopDistance;
-          experienceTrack.style.transform = "translate3d(" + (-loopOffset) + "px, 0, 0)";
-        }
-        requestAnimationFrame(moveExperienceLoop);
-      };
-      measureExperienceLoop();
-      window.addEventListener("resize", measureExperienceLoop, { passive: true });
-      requestAnimationFrame(moveExperienceLoop);
     }
-    const featuredVideo = document.getElementById("featured-video");
-    const featuredVideoSource = "https://dcdn-global.content.vidflow.co/5019c023/studio/43be12a3/videos/fadcbd46-2ae2c5cd/u/Abigahil_Estrada.ism/v.m3u8";
-    const previewStart = 105;
-    const previewEnd = 111;
-    let featuredVisible = false;
-    let previewInitialized = false;
-    let hlsPlayer = null;
-    const playFeaturedPreview = function () {
-      if (featuredVideo.currentTime < previewStart || featuredVideo.currentTime >= previewEnd) {
-        try { featuredVideo.currentTime = previewStart; } catch (error) {}
-      }
-      featuredVideo.play().catch(function () {});
-    };
-    featuredVideo.addEventListener("loadedmetadata", function () {
-      if (featuredVisible) playFeaturedPreview();
-    });
-    featuredVideo.addEventListener("timeupdate", function () {
-      if (featuredVideo.currentTime >= previewEnd) featuredVideo.currentTime = previewStart;
-    });
+    function startPhotoReel() {
+      if (photoInterval || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      photoInterval = window.setInterval(advancePhotoReel, 4600);
+    }
+    function stopPhotoReel() {
+      window.clearInterval(photoInterval);
+      photoInterval = null;
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) startPhotoReel();
+        else stopPhotoReel();
+      }, { threshold: 0.15 }).observe(photoReel);
+    } else {
+      startPhotoReel();
+    }
+
+    const portfolioVideoSource = "https://dcdn-global.content.vidflow.co/5019c023/studio/43be12a3/videos/fadcbd46-2ae2c5cd/u/Abigahil_Estrada.ism/v.m3u8";
+    const previewStart = 38;
+    const previewEnd = 50;
+    let hlsLibraryPromise = null;
     function loadHlsLibrary() {
       if (window.Hls) return Promise.resolve(window.Hls);
-      return new Promise(function (resolve, reject) {
+      if (hlsLibraryPromise) return hlsLibraryPromise;
+      hlsLibraryPromise = new Promise(function (resolve, reject) {
         const script = document.createElement("script");
         script.src = "https://cdn.jsdelivr.net/npm/hls.js@1";
         script.async = true;
@@ -612,132 +633,263 @@
         script.onerror = reject;
         document.head.appendChild(script);
       });
+      return hlsLibraryPromise;
     }
-    function startFeaturedPreview() {
-      if (previewInitialized) return;
-      previewInitialized = true;
-      if (featuredVideo.canPlayType("application/vnd.apple.mpegurl")) {
-        featuredVideo.src = featuredVideoSource;
-        featuredVideo.load();
+    const heroPhotoWall = document.getElementById("hero-photo-wall");
+    const heroPhotoSources = Array.from(document.querySelectorAll("#hero-photo-library img"));
+    if (heroPhotoWall) {
+      let slideshowCard = heroPhotoWall.querySelector(".hero-photo-card");
+      let slideshowImage = slideshowCard.querySelector(".hero-photo-slide");
+      let nextSlideCard = document.createElement("div");
+      nextSlideCard.className = "hero-photo-card is-hidden is-stashed";
+      let nextSlideImage = document.createElement("img");
+      nextSlideImage.className = "hero-photo-slide";
+      nextSlideImage.alt = "";
+      nextSlideImage.setAttribute("aria-hidden", "true");
+      nextSlideImage.decoding = "async";
+      nextSlideCard.appendChild(nextSlideImage);
+      heroPhotoWall.appendChild(nextSlideCard);
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let currentPhotoIndex = 0;
+      let nextPhotoImage = null;
+      let heroPhotoTimer = null;
+      let heroPhotoCrossfadeActive = false;
+      let heroPhotoTransitionPending = false;
+      let heroPhotoTransitionToken = 0;
+      let heroPhotoFadeOutAnimation = null;
+      let heroPhotoFadeInAnimation = null;
+      let heroPhotoZoomFrame = null;
+      let heroPhotoZoomStart = null;
+      heroPhotoWall.setAttribute("aria-label", "A rotating selection of " + heroPhotoSources.length + " wedding photographs featuring the couple and their ceremony");
+      function fitHeroCardToPhoto(source, targetCard) {
+        const sourceWidth = Number(source.getAttribute("width"));
+        const sourceHeight = Number(source.getAttribute("height"));
+        const wallWidth = heroPhotoWall.clientWidth;
+        const wallHeight = heroPhotoWall.clientHeight;
+        if (!sourceWidth || !sourceHeight || !wallWidth || !wallHeight) return;
+        const aspectRatio = sourceWidth / sourceHeight;
+        const cardWidth = Math.min(wallWidth, wallHeight * aspectRatio);
+        const cardHeight = cardWidth / aspectRatio;
+        targetCard.style.width = cardWidth + "px";
+        targetCard.style.height = cardHeight + "px";
+      }
+      function animateHeroPhotoZoom(timestamp, targetImage) {
+        if (heroPhotoZoomStart === null) heroPhotoZoomStart = timestamp;
+        const progress = Math.min((timestamp - heroPhotoZoomStart) / 5200, 1);
+        const easedProgress = 1 - Math.cos(progress * Math.PI) / 2;
+        targetImage.style.transform = "scale(" + (1 + easedProgress * 0.10) + ")";
+        if (progress < 1) {
+          heroPhotoZoomFrame = window.requestAnimationFrame(function (nextTimestamp) {
+            animateHeroPhotoZoom(nextTimestamp, targetImage);
+          });
+        } else {
+          heroPhotoZoomFrame = null;
+          heroPhotoZoomStart = null;
+        }
+      }
+      function startHeroPhotoZoom(source, targetImage) {
+        window.cancelAnimationFrame(heroPhotoZoomFrame);
+        const photoImage = targetImage || slideshowImage;
+        photoImage.style.transform = "scale(1)";
+        fitHeroCardToPhoto(source, photoImage.closest(".hero-photo-card"));
+        if (prefersReducedMotion) return;
+        heroPhotoZoomStart = null;
+        heroPhotoZoomFrame = window.requestAnimationFrame(function (timestamp) {
+          animateHeroPhotoZoom(timestamp, photoImage);
+        });
+      }
+      function stopHeroPhotoZoom() {
+        window.cancelAnimationFrame(heroPhotoZoomFrame);
+        heroPhotoZoomFrame = null;
+        heroPhotoZoomStart = null;
+        slideshowImage.style.transform = "scale(1)";
+        const source = heroPhotoSources[currentPhotoIndex];
+        if (source) fitHeroCardToPhoto(source, slideshowCard);
+      }
+      function preloadNextHeroPhoto() {
+        if (heroPhotoSources.length < 2 || nextPhotoImage) return;
+        const nextIndex = (currentPhotoIndex + 1) % heroPhotoSources.length;
+        nextPhotoImage = new Image();
+        nextPhotoImage.src = heroPhotoSources[nextIndex].getAttribute("src");
+      }
+      async function advanceHeroPhoto() {
+        if (heroPhotoTransitionPending || !nextPhotoImage || !nextPhotoImage.complete || !nextPhotoImage.naturalWidth) return;
+        const preloadedImage = nextPhotoImage;
+        const nextIndex = (currentPhotoIndex + 1) % heroPhotoSources.length;
+        const source = heroPhotoSources[nextIndex];
+        const incomingCard = nextSlideCard;
+        const incomingImage = nextSlideImage;
+        const transitionToken = ++heroPhotoTransitionToken;
+        heroPhotoTransitionPending = true;
+        incomingImage.src = source.getAttribute("src");
+        try {
+          if (typeof incomingImage.decode === "function") await incomingImage.decode();
+          else if (!incomingImage.complete) {
+            await new Promise(function (resolve) {
+              incomingImage.onload = resolve;
+              incomingImage.onerror = resolve;
+            });
+          }
+        } catch (error) {}
+        if (transitionToken !== heroPhotoTransitionToken || nextPhotoImage !== preloadedImage || !heroPhotoTimer || !incomingImage.naturalWidth) {
+          if (transitionToken === heroPhotoTransitionToken) heroPhotoTransitionPending = false;
+          return;
+        }
+        heroPhotoTransitionPending = false;
+        const outgoingCard = slideshowCard;
+        const outgoingImage = slideshowImage;
+        window.cancelAnimationFrame(heroPhotoZoomFrame);
+        heroPhotoZoomFrame = null;
+        heroPhotoZoomStart = null;
+        incomingImage.style.transform = "scale(1)";
+        fitHeroCardToPhoto(source, incomingCard);
+        incomingCard.classList.remove("is-stashed");
+        incomingCard.classList.remove("is-hidden");
+        outgoingCard.style.zIndex = "1";
+        incomingCard.style.zIndex = "2";
+        void incomingCard.offsetWidth;
+        heroPhotoFadeInAnimation = incomingCard.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 1500, easing: "ease-in-out", fill: "forwards" }
+        );
+        heroPhotoFadeOutAnimation = outgoingCard.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: 1500, easing: "ease-in-out", fill: "forwards" }
+        );
+        heroPhotoCrossfadeActive = true;
+        currentPhotoIndex = nextIndex;
+        startHeroPhotoZoom(source, incomingImage);
+        Promise.all([heroPhotoFadeInAnimation.finished, heroPhotoFadeOutAnimation.finished]).then(function () {
+          if (transitionToken !== heroPhotoTransitionToken) return;
+          outgoingCard.classList.add("is-hidden");
+          outgoingCard.classList.add("is-stashed");
+          outgoingImage.style.transform = "scale(1)";
+          slideshowCard = incomingCard;
+          slideshowImage = incomingImage;
+          nextSlideCard = outgoingCard;
+          nextSlideImage = outgoingImage;
+          heroPhotoFadeOutAnimation.cancel();
+          heroPhotoFadeInAnimation.cancel();
+          heroPhotoFadeOutAnimation = null;
+          heroPhotoFadeInAnimation = null;
+          heroPhotoCrossfadeActive = false;
+          nextPhotoImage = null;
+          preloadNextHeroPhoto();
+        }).catch(function () {});
+      }
+      function startHeroPhotoSlideshow() {
+        if (heroPhotoTimer || prefersReducedMotion || heroPhotoSources.length < 2) return;
+        startHeroPhotoZoom(heroPhotoSources[currentPhotoIndex]);
+        preloadNextHeroPhoto();
+        heroPhotoTimer = window.setInterval(advanceHeroPhoto, 5920);
+      }
+      function stopHeroPhotoSlideshow() {
+        const wasCrossfading = heroPhotoCrossfadeActive;
+        heroPhotoTransitionToken += 1;
+        heroPhotoTransitionPending = false;
+        heroPhotoCrossfadeActive = false;
+        window.clearInterval(heroPhotoTimer);
+        heroPhotoTimer = null;
+        nextPhotoImage = null;
+        if (wasCrossfading && !nextSlideCard.classList.contains("is-hidden")) {
+          slideshowCard.classList.add("is-hidden");
+          slideshowCard.classList.add("is-stashed");
+          slideshowImage.style.transform = "scale(1)";
+          nextSlideCard.classList.remove("is-stashed");
+          nextSlideCard.classList.remove("is-hidden");
+          slideshowCard = nextSlideCard;
+          slideshowImage = nextSlideImage;
+          nextSlideCard = heroPhotoWall.querySelector(".hero-photo-card.is-hidden") || heroPhotoWall.querySelector(".hero-photo-card");
+          nextSlideImage = nextSlideCard.querySelector(".hero-photo-slide");
+        }
+        if (heroPhotoFadeOutAnimation) heroPhotoFadeOutAnimation.cancel();
+        if (heroPhotoFadeInAnimation) heroPhotoFadeInAnimation.cancel();
+        heroPhotoFadeOutAnimation = null;
+        heroPhotoFadeInAnimation = null;
+        stopHeroPhotoZoom();
+      }
+      if (heroPhotoSources.length) {
+        const firstPhoto = heroPhotoSources[0];
+        slideshowImage.src = firstPhoto.getAttribute("src");
+        fitHeroCardToPhoto(firstPhoto, slideshowCard);
+        window.addEventListener("resize", function () {
+          if (heroPhotoCrossfadeActive) {
+            const previousIndex = (currentPhotoIndex + heroPhotoSources.length - 1) % heroPhotoSources.length;
+            fitHeroCardToPhoto(heroPhotoSources[previousIndex], slideshowCard);
+            fitHeroCardToPhoto(heroPhotoSources[currentPhotoIndex], nextSlideCard);
+          } else {
+            fitHeroCardToPhoto(heroPhotoSources[currentPhotoIndex], slideshowCard);
+          }
+        });
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) startHeroPhotoSlideshow();
+            else stopHeroPhotoSlideshow();
+          }, { threshold: 0.15 }).observe(heroPhotoWall);
+        } else {
+          startHeroPhotoSlideshow();
+        }
+      }
+    }
+    const portfolioVideos = Array.from(document.querySelectorAll(".portfolio-device-video"));
+    const portfolioStage = document.querySelector(".portfolio-device-stage");
+    let portfolioVisible = false;
+    const portfolioInitialized = new WeakSet();
+    const portfolioHlsPlayers = [];
+    const isPreviewVisible = function () { return portfolioVisible; };
+    const playPortfolioPreview = function (video) {
+      if (video.currentTime < previewStart || video.currentTime >= previewEnd) {
+        try { video.currentTime = previewStart; } catch (error) {}
+      }
+      video.play().catch(function () {});
+    };
+    portfolioVideos.forEach(function (video) {
+      video.addEventListener("loadedmetadata", function () {
+        if (isPreviewVisible(video)) playPortfolioPreview(video);
+      });
+      video.addEventListener("timeupdate", function () {
+        if (video.currentTime >= previewEnd) video.currentTime = previewStart;
+      });
+    });
+    function startPortfolioPreview(video) {
+      if (portfolioInitialized.has(video)) return;
+      portfolioInitialized.add(video);
+      if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = portfolioVideoSource;
+        video.load();
         return;
       }
       loadHlsLibrary().then(function (Hls) {
         if (!Hls || !Hls.isSupported()) return;
-        hlsPlayer = new Hls({ autoStartLoad: false, maxBufferLength: 8, maxMaxBufferLength: 15, backBufferLength: 0 });
-        hlsPlayer.loadSource(featuredVideoSource);
-        hlsPlayer.attachMedia(featuredVideo);
-        hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function () {
-          if (featuredVisible) {
-            hlsPlayer.startLoad(previewStart);
-            playFeaturedPreview();
+        const player = new Hls({ autoStartLoad: false, maxBufferLength: 8, maxMaxBufferLength: 15, backBufferLength: 0 });
+        portfolioHlsPlayers.push(player);
+        player.loadSource(portfolioVideoSource);
+        player.attachMedia(video);
+        player.on(Hls.Events.MANIFEST_PARSED, function () {
+          if (isPreviewVisible(video)) {
+            player.startLoad(previewStart);
+            playPortfolioPreview(video);
           }
         });
       }).catch(function () {});
     }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
-        featuredVisible = entries[0].isIntersecting;
-        if (featuredVisible) {
-          startFeaturedPreview();
-          if (featuredVideo.readyState >= 1) playFeaturedPreview();
+        portfolioVisible = entries[0].isIntersecting;
+        if (portfolioVisible) {
+          portfolioVideos.forEach(function (video) {
+            startPortfolioPreview(video);
+            if (video.readyState >= 1) playPortfolioPreview(video);
+          });
         } else {
-          featuredVideo.pause();
+          portfolioVideos.forEach(function (video) { video.pause(); });
         }
-      }, { rootMargin: "200px 0px", threshold: 0.01 }).observe(featuredVideo);
+      }, { rootMargin: "200px 0px", threshold: 0.01 }).observe(portfolioStage);
     } else {
-      featuredVisible = true;
-      startFeaturedPreview();
+      portfolioVisible = true;
+      portfolioVideos.forEach(startPortfolioPreview);
     }
 
-    const filmModal = document.getElementById("film-modal");
-    const filmModalPlayer = document.getElementById("film-modal-player");
-    const experienceVideoCards = document.querySelectorAll(".experience-video-card:not([aria-hidden='true'])");
-    let filmModalOpen = false;
-    function setExperienceCardPreview(card, shouldPlay) {
-      const existingFrame = card.querySelector(".experience-preview-frame");
-      if (!shouldPlay || filmModalOpen) {
-        if (existingFrame) existingFrame.remove();
-        return;
-      }
-      if (existingFrame) return;
-      const videoId = card.dataset.videoId;
-      const title = card.dataset.videoTitle || "Abner Filmhouse video";
-      const iframe = document.createElement("iframe");
-      iframe.className = "experience-preview-frame";
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&mute=1&playsinline=1&loop=1&playlist=" + encodeURIComponent(videoId) + "&controls=0&rel=0&iv_load_policy=3";
-      iframe.title = title + " muted preview";
-      iframe.loading = "eager";
-      iframe.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
-      iframe.referrerPolicy = "strict-origin-when-cross-origin";
-      iframe.tabIndex = -1;
-      card.appendChild(iframe);
-    }
-    function refreshExperiencePreviews() {
-      experienceVideoCards.forEach(function (card) {
-        const bounds = card.getBoundingClientRect();
-        const nearby = bounds.bottom > -60 && bounds.top < window.innerHeight + 60 && bounds.right > -60 && bounds.left < window.innerWidth + 60;
-        setExperienceCardPreview(card, nearby);
-      });
-    }
-    if ("IntersectionObserver" in window) {
-      const experiencePreviewObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          setExperienceCardPreview(entry.target, entry.isIntersecting);
-        });
-      }, { rootMargin: "48px", threshold: 0.15 });
-      experienceVideoCards.forEach(function (card) { experiencePreviewObserver.observe(card); });
-    } else {
-      refreshExperiencePreviews();
-      window.addEventListener("scroll", refreshExperiencePreviews, { passive: true });
-      window.addEventListener("resize", refreshExperiencePreviews, { passive: true });
-    }
-    function closeFilmModal() {
-      if (filmModal.open) filmModal.close();
-    }
-    document.querySelectorAll(".experience-video-card:not([aria-hidden='true'])").forEach(function (card) {
-      function openFilm() {
-        const videoId = card.dataset.videoId;
-        const title = card.dataset.videoTitle || "Abner Filmhouse video";
-        const iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&mute=1&playsinline=1&loop=1&playlist=" + encodeURIComponent(videoId) + "&controls=1&rel=0";
-        iframe.title = title;
-        iframe.loading = "eager";
-        iframe.allow = "autoplay; encrypted-media; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        filmModalPlayer.replaceChildren(iframe);
-        filmModal.setAttribute("aria-label", title);
-        filmModalOpen = true;
-        experienceVideoCards.forEach(function (videoCard) { setExperienceCardPreview(videoCard, false); });
-        filmModal.showModal();
-      }
-      card.addEventListener("click", openFilm);
-      card.addEventListener("keydown", function (event) {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          openFilm();
-        }
-      });
-    });
-    filmModal.querySelector(".film-modal-close").addEventListener("click", closeFilmModal);
-    filmModal.addEventListener("click", function (event) {
-      if (event.target === filmModal) closeFilmModal();
-    });
-    filmModal.addEventListener("close", function () {
-      filmModalPlayer.replaceChildren();
-      filmModalOpen = false;
-      refreshExperiencePreviews();
-    });
-    document.getElementById("quote-form").addEventListener("submit", function (event) {
-      event.preventDefault();
-      const form = new FormData(event.currentTarget);
-      const name = String(form.get("name") || "");
-      const email = String(form.get("email") || "");
-      const message = String(form.get("message") || "");
-      const subject = encodeURIComponent("Booking request from " + name);
-      const body = encodeURIComponent(message + "\n\nName: " + name + "\nEmail: " + email);
-      window.location.href = "mailto:abnerfilmhouse@gmail.com?subject=" + subject + "&body=" + body;
-    });
     document.querySelectorAll(".mobile-nav a").forEach(function (link) {
       link.addEventListener("click", function () {
         document.querySelector(".mobile-menu").open = false;
