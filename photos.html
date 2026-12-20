@@ -34,13 +34,15 @@
     h1 { margin: 0; font-size: clamp(2.1rem, 4.4vw, 3.35rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.12; }
     .intro p:last-child { margin: 16px 0 0; color: #667078; font-size: 1rem; }
     .gallery-section { padding: 0 0 clamp(72px, 9vw, 108px); }
-    .photo-slideshow { position: relative; width: min(1040px, 100%); aspect-ratio: 3 / 2; margin-inline: auto; overflow: hidden; border: 8px solid #fff; border-radius: 18px; background: #e9e8e4; box-shadow: 0 18px 46px rgba(24, 22, 20, .2), 0 3px 10px rgba(24, 22, 20, .1); }
-    .slideshow-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: opacity 1.25s ease-in-out; }
-    .slideshow-slide.is-visible { opacity: 1; }
+    .photo-slideshow { position: relative; width: min(1040px, 100%); aspect-ratio: 1.72 / 1; margin-inline: auto; overflow: hidden; border: 8px solid #fff; border-radius: 18px; background: #e9e8e4; box-shadow: 0 18px 46px rgba(24, 22, 20, .2), 0 3px 10px rgba(24, 22, 20, .1); }
+    .slideshow-group { position: absolute; inset: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; opacity: 0; transition: opacity 1.25s ease-in-out; }
+    .slideshow-group.is-visible { opacity: 1; }
+    .slideshow-photo { width: 100%; height: 100%; min-width: 0; min-height: 0; border-radius: 12px; object-fit: cover; object-position: center; }
+    .slideshow-photo:first-child { grid-row: 1 / span 2; }
     .photo-copy { max-width: 690px; margin: clamp(30px, 4vw, 48px) auto 0; text-align: center; }
     .photo-copy h2 { margin: 0 0 10px; color: #17191b; font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
     .photo-copy p { margin: 0; color: #667078; font-size: clamp(.98rem, 1.45vw, 1.08rem); line-height: 1.75; }
-    @media (prefers-reduced-motion: reduce) { .slideshow-slide { transition-duration: .01ms; } }
+    @media (prefers-reduced-motion: reduce) { .slideshow-group { transition-duration: .01ms; } }
     .page-footer { padding: 24px 0; border-top: 1px solid #e5e4e0; color: #777c79; font-size: .82rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
     @media (max-width: 760px) {
@@ -50,7 +52,9 @@
       .brand img { width: 172px; }
       .header-inner nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 18px; padding-bottom: 13px; }
       .contact-link { grid-column: 2; grid-row: 1; padding: 9px 16px; font-size: .85rem; }
-      .photo-slideshow { border-width: 5px; border-radius: 13px; }
+      .photo-slideshow { aspect-ratio: 1.4 / 1; border-width: 5px; border-radius: 13px; }
+      .slideshow-group { inset: 5px; gap: 6px; }
+      .slideshow-photo { border-radius: 9px; }
     }
     @media (max-width: 460px) {
       .container { width: calc(100% - 30px); }
@@ -58,6 +62,7 @@
       .brand img { width: 150px; }
       .header-inner nav { gap: 12px; }
       .header-inner nav a { font-size: .76rem; }
+      .photo-slideshow { aspect-ratio: 1.2 / 1; }
       .photo-copy { margin-top: 26px; }
       .footer-inner { flex-direction: column; }
     }
@@ -85,9 +90,13 @@
     </section>
     <section class="gallery-section" aria-label="Photography slideshow">
       <div class="container">
-        <div class="photo-slideshow" role="region" aria-label="Photographs changing automatically" aria-live="off">
-          <img class="slideshow-slide is-visible" id="slideshow-slide-a" src="assets/images/vidflow/wedding-Henry_Paz_AFH19.jpg" alt="A wedding celebration captured in a photograph" decoding="async" />
-          <img class="slideshow-slide" id="slideshow-slide-b" alt="" aria-hidden="true" decoding="async" />
+        <div class="photo-slideshow" role="region" aria-label="Rotating sets of three celebration photographs" aria-live="off">
+          <div class="slideshow-group is-visible" id="slideshow-group-a" role="group" aria-label="Wedding photographs">
+            <img class="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-01.jpg" alt="Wedding photograph 1" decoding="async" />
+            <img class="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-02.jpg" alt="Wedding photograph 2" decoding="async" />
+            <img class="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-03.jpg" alt="Wedding photograph 3" decoding="async" />
+          </div>
+          <div class="slideshow-group" id="slideshow-group-b" role="group" aria-hidden="true"></div>
         </div>
         <div class="photo-copy">
           <h2>Moments worth keeping.</h2>
@@ -98,74 +107,79 @@
   </main>
   <footer class="page-footer"><div class="container footer-inner"><span>© Abner Filmhouse</span><a href="index.html">Back to home ↑</a></div></footer>
   <script>
-    const slideshowPhotos = [
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH19.jpg", "A wedding celebration"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH20.jpg", "A wedding portrait"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_2.jpg", "A joyful celebration"],
-      ["assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada102.jpg", "A quinceañera portrait"],
-      ["assets/images/ashley-quince-afh2026.jpg", "A quinceañera portrait outdoors"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH21.jpg", "A moment from a wedding day"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_22.jpg", "A celebration with family and friends"],
-      ["assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada105.jpg", "A quinceañera celebration"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH22.jpg", "A wedding surrounded by loved ones"],
-      ["assets/images/ashley-quince-afh2026-4.jpg", "A quinceañera portrait in a turquoise gown"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_23.jpg", "A reception moment"],
-      ["assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada107.jpg", "A quinceañera celebration"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH23.jpg", "A wedding portrait"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_24.jpg", "A joyful reception"],
-      ["assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada111.jpg", "A quinceañera celebration with family"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH24.jpg", "A couple celebrating their wedding"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_25.jpg", "A celebration on the dance floor"],
-      ["assets/images/vidflow/xv-Abril_5_2025_Abigahil_Estrada113.jpg", "A quinceañera with her court"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH25.jpg", "A wedding day memory"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_26.jpg", "A reception with friends and family"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH26.jpg", "A wedding celebration"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_27.jpg", "A joyful moment with guests"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH27.jpg", "A portrait from a wedding"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_28.jpg", "A celebration worth remembering"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH28.jpg", "A wedding portrait"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_29.jpg", "A reception celebration"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH29.jpg", "A wedding with family and friends"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_210.jpg", "A dance at a wedding reception"],
-      ["assets/images/vidflow/wedding-Henry_Paz_AFH30.jpg", "A moment to remember"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_211.jpg", "A celebration together"],
-      ["assets/images/vidflow/reception-Henry_Paz_AFH_212.jpg", "A joyful celebration"]
-    ].map(([src, alt]) => ({ src, alt }));
-    const slideshowSlides = [document.querySelector("#slideshow-slide-a"), document.querySelector("#slideshow-slide-b")];
-    let activeSlideIndex = 0;
-    let activePhotoIndex = 0;
-    let isLoadingPhoto = false;
-    function advanceSlideshow() {
-      if (isLoadingPhoto || document.hidden) return;
-      isLoadingPhoto = true;
-      const nextPhotoIndex = (activePhotoIndex + 1) % slideshowPhotos.length;
-      const incomingIndex = 1 - activeSlideIndex;
-      const incomingSlide = slideshowSlides[incomingIndex];
-      const outgoingSlide = slideshowSlides[activeSlideIndex];
-      const nextPhoto = slideshowPhotos[nextPhotoIndex];
-      let didSwap = false;
-      const showIncoming = () => {
-        if (didSwap) return;
-        didSwap = true;
-        incomingSlide.onload = null;
-        incomingSlide.onerror = null;
-        incomingSlide.classList.add("is-visible");
-        incomingSlide.removeAttribute("aria-hidden");
-        outgoingSlide.classList.remove("is-visible");
-        outgoingSlide.setAttribute("aria-hidden", "true");
-        activeSlideIndex = incomingIndex;
-        activePhotoIndex = nextPhotoIndex;
-        window.setTimeout(() => { isLoadingPhoto = false; }, 1300);
-      };
-      incomingSlide.onload = showIncoming;
-      incomingSlide.onerror = () => {
-        incomingSlide.onload = null;
-        incomingSlide.onerror = null;
-        isLoadingPhoto = false;
-      };
-      incomingSlide.alt = nextPhoto.alt;
-      incomingSlide.src = nextPhoto.src;
-      if (incomingSlide.complete && incomingSlide.naturalWidth > 0) showIncoming();
+    const numberedPhotos = (folder, prefix, count, label) => Array.from({ length: count }, (_, index) => ({
+      src: `assets/images/${folder}/${prefix}${String(index + 1).padStart(2, "0")}.jpg`,
+      alt: `${label} photograph ${index + 1}`
+    }));
+    const quincePhotos = numberedPhotos("xv-2026", "abigahil-xv-", 14, "Quinceañera");
+    const slideshowCategories = {
+      wedding: numberedPhotos("wedding-2026", "wedding-2026-", 15, "Wedding"),
+      xv: [
+        ...quincePhotos.slice(0, 4),
+        { src: "assets/images/ashley-afh2026.jpg", alt: "Ashley in her turquoise quinceañera gown outdoors" },
+        ...quincePhotos.slice(4, 9),
+        { src: "assets/images/xv-2026/ashley-family-bottom-right.jpg", alt: "Ashley seated with her family in her turquoise quinceañera gown" },
+        ...quincePhotos.slice(9),
+        { src: "assets/images/xv-2026/ashley-top-right.jpg", alt: "Ashley in her turquoise quinceañera gown and crown outdoors" }
+      ],
+      baby: numberedPhotos("portfolio-2026", "baby-session-", 12, "Baby session"),
+      robotics: numberedPhotos("portfolio-2026", "robotics-", 8, "Robotics event")
+    };
+    const slideshowCategoryOrder = ["wedding", "xv", "baby", "robotics"];
+    const categoryBatches = Object.fromEntries(slideshowCategoryOrder.map(category => [
+      category,
+      Array.from({ length: Math.ceil(slideshowCategories[category].length / 3) }, (_, index) => {
+        const batch = slideshowCategories[category].slice(index * 3, index * 3 + 3);
+        while (batch.length < 3) batch.push(slideshowCategories[category][0]);
+        return batch;
+      })
+    ]));
+    const slideshowGroups = [];
+    const longestCategory = Math.max(...slideshowCategoryOrder.map(category => categoryBatches[category].length));
+    for (let batchIndex = 0; batchIndex < longestCategory; batchIndex += 1) {
+      for (const category of slideshowCategoryOrder) {
+        const batch = categoryBatches[category][batchIndex];
+        if (batch) slideshowGroups.push({ category, photos: batch });
+      }
+    }
+    const slideshowLayers = [document.querySelector("#slideshow-group-a"), document.querySelector("#slideshow-group-b")];
+    let activeLayerIndex = 0;
+    let activeGroupIndex = 0;
+    let isLoadingGroup = false;
+    function loadPhoto(photo) {
+      return new Promise(resolve => {
+        const image = new Image();
+        image.className = "slideshow-photo";
+        image.alt = photo.alt;
+        image.decoding = "async";
+        image.onload = () => resolve(image);
+        image.onerror = () => resolve(null);
+        image.src = photo.src;
+        if (image.complete) resolve(image.naturalWidth > 0 ? image : null);
+      });
+    }
+    async function advanceSlideshow() {
+      if (isLoadingGroup || document.hidden) return;
+      isLoadingGroup = true;
+      const nextGroupIndex = (activeGroupIndex + 1) % slideshowGroups.length;
+      const incomingIndex = 1 - activeLayerIndex;
+      const incomingLayer = slideshowLayers[incomingIndex];
+      const outgoingLayer = slideshowLayers[activeLayerIndex];
+      const nextGroup = slideshowGroups[nextGroupIndex];
+      const loadedPhotos = await Promise.all(nextGroup.photos.map(loadPhoto));
+      if (loadedPhotos.some(image => !image)) {
+        isLoadingGroup = false;
+        return;
+      }
+      incomingLayer.replaceChildren(...loadedPhotos);
+      incomingLayer.setAttribute("aria-label", `${nextGroup.category} photographs`);
+      incomingLayer.classList.add("is-visible");
+      incomingLayer.removeAttribute("aria-hidden");
+      outgoingLayer.classList.remove("is-visible");
+      outgoingLayer.setAttribute("aria-hidden", "true");
+      activeLayerIndex = incomingIndex;
+      activeGroupIndex = nextGroupIndex;
+      window.setTimeout(() => { isLoadingGroup = false; }, 1300);
     }
     window.setInterval(advanceSlideshow, 5200);
   </script>
