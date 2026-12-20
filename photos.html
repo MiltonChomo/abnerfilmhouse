@@ -34,10 +34,10 @@
     h1 { margin: 0; font-size: clamp(2.1rem, 4.4vw, 3.35rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.12; }
     .intro p:last-child { margin: 16px 0 0; color: #667078; font-size: 1rem; }
     .gallery-section { padding: 0 0 clamp(72px, 9vw, 108px); }
-    .photo-slideshow { position: relative; width: min(1040px, 100%); aspect-ratio: 2.2 / 1; margin-inline: auto; overflow: hidden; background: transparent; }
-    .slideshow-group { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; opacity: 0; transition: opacity 1.25s ease-in-out; }
+    .photo-slideshow { position: relative; width: min(1040px, 100%); height: clamp(320px, 54vw, 620px); max-height: 70vh; margin-inline: auto; overflow: hidden; background: transparent; }
+    .slideshow-group { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 1.25s ease-in-out; }
     .slideshow-group.is-visible { opacity: 1; }
-    .slideshow-photo { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; object-position: center; }
+    .slideshow-photo { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; object-position: center; }
     .photo-copy { max-width: 690px; margin: clamp(30px, 4vw, 48px) auto 0; text-align: center; }
     .photo-copy h2 { margin: 0 0 10px; color: #17191b; font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
     .photo-copy p { margin: 0; color: #667078; font-size: clamp(.98rem, 1.45vw, 1.08rem); line-height: 1.75; }
@@ -51,7 +51,7 @@
       .brand img { width: 172px; }
       .header-inner nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 18px; padding-bottom: 13px; }
       .contact-link { grid-column: 2; grid-row: 1; padding: 9px 16px; font-size: .85rem; }
-      .photo-slideshow { aspect-ratio: 1.9 / 1; }
+      .photo-slideshow { height: min(64vh, 500px); }
     }
     @media (max-width: 460px) {
       .container { width: calc(100% - 30px); }
@@ -59,7 +59,7 @@
       .brand img { width: 150px; }
       .header-inner nav { gap: 12px; }
       .header-inner nav a { font-size: .76rem; }
-      .photo-slideshow { aspect-ratio: 1.65 / 1; }
+      .photo-slideshow { height: min(60vh, 440px); }
       .photo-copy { margin-top: 26px; }
       .footer-inner { flex-direction: column; }
     }
@@ -87,11 +87,9 @@
     </section>
     <section class="gallery-section" aria-label="Photography slideshow">
       <div class="container">
-        <div class="photo-slideshow" role="region" aria-label="Rotating sets of three celebration photographs" aria-live="off">
-          <div class="slideshow-group is-visible" id="slideshow-group-a" role="group" aria-label="Wedding photographs">
+        <div class="photo-slideshow" role="region" aria-label="Rotating celebration photographs, one at a time" aria-live="off">
+          <div class="slideshow-group is-visible" id="slideshow-group-a" role="group" aria-label="Wedding photograph 1">
             <img class="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-01.jpg" alt="Wedding photograph 1" decoding="async" />
-            <img class="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-02.jpg" alt="Wedding photograph 2" decoding="async" />
-            <img class="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-03.jpg" alt="Wedding photograph 3" decoding="async" />
           </div>
           <div class="slideshow-group" id="slideshow-group-b" role="group" aria-hidden="true"></div>
         </div>
@@ -123,25 +121,23 @@
       robotics: numberedPhotos("portfolio-2026", "robotics-", 8, "Robotics event")
     };
     const slideshowCategoryOrder = ["wedding", "xv", "baby", "robotics"];
-    const categoryBatches = Object.fromEntries(slideshowCategoryOrder.map(category => [
+    const slideshowBatches = Object.fromEntries(slideshowCategoryOrder.map(category => [
       category,
-      Array.from({ length: Math.ceil(slideshowCategories[category].length / 3) }, (_, index) => {
-        const batch = slideshowCategories[category].slice(index * 3, index * 3 + 3);
-        while (batch.length < 3) batch.push(slideshowCategories[category][0]);
-        return batch;
-      })
+      Array.from({ length: Math.ceil(slideshowCategories[category].length / 3) }, (_, index) =>
+        slideshowCategories[category].slice(index * 3, index * 3 + 3)
+      )
     ]));
-    const slideshowGroups = [];
-    const longestCategory = Math.max(...slideshowCategoryOrder.map(category => categoryBatches[category].length));
+    const slideshowPhotos = [];
+    const longestCategory = Math.max(...slideshowCategoryOrder.map(category => slideshowBatches[category].length));
     for (let batchIndex = 0; batchIndex < longestCategory; batchIndex += 1) {
       for (const category of slideshowCategoryOrder) {
-        const batch = categoryBatches[category][batchIndex];
-        if (batch) slideshowGroups.push({ category, photos: batch });
+        const batch = slideshowBatches[category][batchIndex];
+        if (batch) slideshowPhotos.push(...batch);
       }
     }
     const slideshowLayers = [document.querySelector("#slideshow-group-a"), document.querySelector("#slideshow-group-b")];
     let activeLayerIndex = 0;
-    let activeGroupIndex = 0;
+    let activePhotoIndex = 0;
     let isLoadingGroup = false;
     function loadPhoto(photo) {
       return new Promise(resolve => {
@@ -158,24 +154,24 @@
     async function advanceSlideshow() {
       if (isLoadingGroup || document.hidden) return;
       isLoadingGroup = true;
-      const nextGroupIndex = (activeGroupIndex + 1) % slideshowGroups.length;
+      const nextPhotoIndex = (activePhotoIndex + 1) % slideshowPhotos.length;
       const incomingIndex = 1 - activeLayerIndex;
       const incomingLayer = slideshowLayers[incomingIndex];
       const outgoingLayer = slideshowLayers[activeLayerIndex];
-      const nextGroup = slideshowGroups[nextGroupIndex];
-      const loadedPhotos = await Promise.all(nextGroup.photos.map(loadPhoto));
-      if (loadedPhotos.some(image => !image)) {
+      const nextPhoto = slideshowPhotos[nextPhotoIndex];
+      const loadedPhoto = await loadPhoto(nextPhoto);
+      if (!loadedPhoto) {
         isLoadingGroup = false;
         return;
       }
-      incomingLayer.replaceChildren(...loadedPhotos);
-      incomingLayer.setAttribute("aria-label", `${nextGroup.category} photographs`);
+      incomingLayer.replaceChildren(loadedPhoto);
+      incomingLayer.setAttribute("aria-label", nextPhoto.alt);
       incomingLayer.classList.add("is-visible");
       incomingLayer.removeAttribute("aria-hidden");
       outgoingLayer.classList.remove("is-visible");
       outgoingLayer.setAttribute("aria-hidden", "true");
       activeLayerIndex = incomingIndex;
-      activeGroupIndex = nextGroupIndex;
+      activePhotoIndex = nextPhotoIndex;
       window.setTimeout(() => { isLoadingGroup = false; }, 1300);
     }
     window.setInterval(advanceSlideshow, 5200);
