@@ -35,13 +35,10 @@
     .intro p:last-child { margin: 16px 0 0; color: #667078; font-size: 1rem; }
     .gallery-section { padding: 0 0 clamp(72px, 9vw, 108px); }
     .photo-slideshow { position: relative; width: min(1040px, 100%); height: clamp(320px, 54vw, 620px); max-height: 70vh; margin-inline: auto; overflow: hidden; background: transparent; }
-    .slideshow-group { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity 1.25s ease-in-out; }
-    .slideshow-group.is-visible { opacity: 1; }
     .slideshow-photo { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; object-position: center; }
     .photo-copy { max-width: 690px; margin: clamp(30px, 4vw, 48px) auto 0; text-align: center; }
     .photo-copy h2 { margin: 0 0 10px; color: #17191b; font-size: clamp(1.45rem, 2.5vw, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; }
     .photo-copy p { margin: 0; color: #667078; font-size: clamp(.98rem, 1.45vw, 1.08rem); line-height: 1.75; }
-    @media (prefers-reduced-motion: reduce) { .slideshow-group { transition-duration: .01ms; } }
     .page-footer { padding: 24px 0; border-top: 1px solid #e5e4e0; color: #777c79; font-size: .82rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
     @media (max-width: 760px) {
@@ -88,10 +85,7 @@
     <section class="gallery-section" aria-label="Photography slideshow">
       <div class="container">
         <div class="photo-slideshow" role="region" aria-label="Rotating celebration photographs, one at a time" aria-live="off">
-          <div class="slideshow-group is-visible" id="slideshow-group-a" role="group" aria-label="Wedding photograph 1">
-            <img class="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-01.jpg" alt="Wedding photograph 1" decoding="async" />
-          </div>
-          <div class="slideshow-group" id="slideshow-group-b" role="group" aria-hidden="true"></div>
+          <img class="slideshow-photo" id="slideshow-photo" src="assets/images/wedding-2026/wedding-2026-04.jpg" alt="Wedding photograph 4" decoding="async" />
         </div>
         <div class="photo-copy">
           <h2>Moments worth keeping.</h2>
@@ -107,8 +101,14 @@
       alt: `${label} photograph ${index + 1}`
     }));
     const quincePhotos = numberedPhotos("xv-2026", "abigahil-xv-", 14, "Quinceañera");
+    const weddingPhotos = numberedPhotos("wedding-2026", "wedding-2026-", 15, "Wedding");
+    const featuredWeddingOrder = [3, 4, 9, 11, 5];
+    const featuredWeddingSet = new Set(featuredWeddingOrder);
     const slideshowCategories = {
-      wedding: numberedPhotos("wedding-2026", "wedding-2026-", 15, "Wedding"),
+      wedding: [
+        ...featuredWeddingOrder.map(index => weddingPhotos[index]),
+        ...weddingPhotos.filter((_, index) => !featuredWeddingSet.has(index))
+      ],
       xv: [
         ...quincePhotos.slice(0, 4),
         { src: "assets/images/ashley-afh2026.jpg", alt: "Ashley in her turquoise quinceañera gown outdoors" },
@@ -135,44 +135,32 @@
         if (batch) slideshowPhotos.push(...batch);
       }
     }
-    const slideshowLayers = [document.querySelector("#slideshow-group-a"), document.querySelector("#slideshow-group-b")];
-    let activeLayerIndex = 0;
+    const slideshowImage = document.querySelector("#slideshow-photo");
     let activePhotoIndex = 0;
     let isLoadingGroup = false;
-    function loadPhoto(photo) {
+    function preloadPhoto(photo) {
       return new Promise(resolve => {
         const image = new Image();
-        image.className = "slideshow-photo";
-        image.alt = photo.alt;
-        image.decoding = "async";
-        image.onload = () => resolve(image);
-        image.onerror = () => resolve(null);
+        image.onload = () => resolve(true);
+        image.onerror = () => resolve(false);
         image.src = photo.src;
-        if (image.complete) resolve(image.naturalWidth > 0 ? image : null);
+        if (image.complete) resolve(image.naturalWidth > 0);
       });
     }
     async function advanceSlideshow() {
       if (isLoadingGroup || document.hidden) return;
       isLoadingGroup = true;
       const nextPhotoIndex = (activePhotoIndex + 1) % slideshowPhotos.length;
-      const incomingIndex = 1 - activeLayerIndex;
-      const incomingLayer = slideshowLayers[incomingIndex];
-      const outgoingLayer = slideshowLayers[activeLayerIndex];
       const nextPhoto = slideshowPhotos[nextPhotoIndex];
-      const loadedPhoto = await loadPhoto(nextPhoto);
-      if (!loadedPhoto) {
+      const loaded = await preloadPhoto(nextPhoto);
+      if (!loaded) {
         isLoadingGroup = false;
         return;
       }
-      incomingLayer.replaceChildren(loadedPhoto);
-      incomingLayer.setAttribute("aria-label", nextPhoto.alt);
-      incomingLayer.classList.add("is-visible");
-      incomingLayer.removeAttribute("aria-hidden");
-      outgoingLayer.classList.remove("is-visible");
-      outgoingLayer.setAttribute("aria-hidden", "true");
-      activeLayerIndex = incomingIndex;
+      slideshowImage.src = nextPhoto.src;
+      slideshowImage.alt = nextPhoto.alt;
       activePhotoIndex = nextPhotoIndex;
-      window.setTimeout(() => { isLoadingGroup = false; }, 1300);
+      isLoadingGroup = false;
     }
     window.setInterval(advanceSlideshow, 5200);
   </script>
